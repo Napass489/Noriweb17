@@ -1,0 +1,3802 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norivelle — รีวิวจากลูกค้า</title>
+
+  <!-- โหลดฟอนต์น่ารักมินิมอลภาษาไทย (Mali + IBM Plex Sans Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Mali:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       ตัวแปรโทนสีพาสเทล (ปรับเปลี่ยนแบบเรียลไทม์ได้จากแผงจัดการหลังบ้าน)
+       ===================================================================== */
+    :root {
+      --color-pink: #f28cb8;
+      --color-pink-soft: #fff2f7;
+      --color-pink-soft-ring: #f9cfe1;
+      --color-pink-bubble-bg: #fff4f9;
+      --color-pink-border: #fad6e6;
+      --color-purple: #b596f0;
+      --color-purple-soft: #f7f2ff;
+      --color-purple-soft-ring: #dfd0fa;
+      --color-purple-bubble-bg: #f8f4ff;
+      --color-purple-border: #e5d8fb;
+      --color-cd-ring: #dccbf9;
+      --color-cd-badge: #f5ecff;
+      --color-bg-top: #fffafd;
+      --color-bg-bottom: #f6f0ff;
+      --color-text: #4a3958;
+      --color-text-muted: #8c7a9c;
+      --color-surface: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-text);
+      background: linear-gradient(165deg, var(--color-bg-top) 0%, #ffffff 42%, var(--color-bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Mali', 'IBM Plex Sans Thai', cursive, sans-serif;
+    }
+
+    /* ชื่อร้านสไตล์น่ารักละมุน ฟอนต์มนไล่สีพาสเทล */
+    .shop-name-cute {
+      font-family: 'Fredoka', 'Mali', 'IBM Plex Sans Thai', cursive, sans-serif;
+      background: linear-gradient(125deg, var(--color-text) 0%, var(--color-pink) 55%, var(--color-purple) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(242, 140, 184, 0.22));
+      letter-spacing: 0.015em;
+    }
+
+    /* พื้นหลังฟุ้งละมุนพาสเทลแบบมินิมอล */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, var(--color-pink-soft) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, var(--color-purple-soft) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, var(--color-pink-soft) 0%, transparent 45%),
+        linear-gradient(165deg, var(--color-bg-top) 0%, #ffffff 45%, var(--color-bg-bottom) 100%);
+    }
+
+    /* การ์ดกระจกพาสเทลละมุน */
+    .pastel-card {
+      background: var(--color-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 14px 34px -18px rgba(154, 118, 194, 0.34),
+        0 4px 14px -6px rgba(242, 140, 184, 0.18),
+        inset 0 0 0 1px var(--color-purple-border);
+    }
+
+    /* ปุ่มหลักไล่เฉดพาสเทล */
+    .btn-pastel-primary {
+      background: linear-gradient(135deg, var(--color-pink) 0%, var(--color-purple) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(181, 150, 240, 0.65);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-pastel-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(242, 140, 184, 0.65);
+    }
+
+    .btn-pastel-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* กรอบโลโก้ไล่สีชมพู-ม่วงพาสเทลแบบละมุน (แตะเพื่อเข้าหลังบ้าน) */
+    .logo-ring {
+      background: linear-gradient(135deg, var(--color-pink-soft-ring) 0%, #ffffff 50%, var(--color-purple-soft-ring) 100%);
+      padding: 3px;
+      box-shadow:
+        0 6px 18px -6px rgba(196, 152, 219, 0.42),
+        0 0 0 1px rgba(255, 255, 255, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .logo-ring:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 10px 22px -6px rgba(242, 140, 184, 0.42),
+        0 0 0 2px rgba(255, 255, 255, 0.92);
+    }
+
+    .logo-ring:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       ปุ่มแผ่นเสียง (Pastel CD / Vinyl) สไตล์ตามภาพตัวอย่าง + ป้ายโน้ตดนตรีมุมขวาล่าง
+       ===================================================================== */
+    .vinyl-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cd-disc-outer {
+      position: relative;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 2.5px;
+      box-shadow:
+        0 8px 20px -8px rgba(154, 122, 194, 0.48),
+        0 2px 6px -2px rgba(242, 140, 184, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      touch-action: manipulation;
+    }
+
+    .cd-disc-outer:hover {
+      transform: scale(1.04);
+    }
+
+    .cd-disc-outer:active {
+      transform: scale(0.95);
+    }
+
+    .cd-disc-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--color-cd-ring), var(--color-pink-soft-ring));
+      padding: 4.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: vinylSpin 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-btn-wrap.is-playing .cd-disc-ring {
+      animation-play-state: running;
+    }
+
+    .cd-disc-art {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #ffffff;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* รูตรงกลางแผ่นซีดีแบบโดนัทพาสเทลตามภาพตัวอย่าง */
+    .cd-center-donut {
+      position: absolute;
+      width: 34%;
+      height: 34%;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3.5px solid var(--color-cd-ring);
+      box-shadow:
+        inset 0 1px 2px rgba(114, 92, 140, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.45);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* ป้ายโน้ตดนตรีวงกลมมุมขวาล่างทับแผ่นเสียงตามภาพตัวอย่าง */
+    .cd-note-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--color-cd-badge);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px -3px rgba(138, 108, 178, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text);
+      z-index: 12;
+      pointer-events: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .vinyl-btn-wrap.is-playing .cd-note-badge {
+      animation: noteBadgePulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes noteBadgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-note {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      z-index: 15;
+      filter: drop-shadow(0 2px 4px rgba(242, 140, 184, 0.35));
+      display: none;
+    }
+
+    .vinyl-btn-wrap.is-playing .music-note {
+      display: block;
+    }
+
+    .music-note-1 {
+      top: 4px;
+      right: 2px;
+      font-size: 13px;
+      color: var(--color-pink);
+      animation: musicNoteFloat1 3s ease-out infinite;
+    }
+
+    .music-note-2 {
+      top: 10px;
+      left: 0px;
+      font-size: 11px;
+      color: var(--color-purple);
+      animation: musicNoteFloat2 3.4s ease-out 1.1s infinite;
+    }
+
+    .music-note-3 {
+      top: -2px;
+      left: 50%;
+      font-size: 12px;
+      color: var(--color-pink);
+      animation: musicNoteFloat3 3.8s ease-out 2s infinite;
+    }
+
+    @keyframes musicNoteFloat1 {
+      0% { opacity: 0; transform: translate(0px, 6px) scale(0.65) rotate(-12deg); }
+      22% { opacity: 0.95; }
+      75% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(14px, -22px) scale(1.1) rotate(16deg); }
+    }
+
+    @keyframes musicNoteFloat2 {
+      0% { opacity: 0; transform: translate(0px, 6px) scale(0.65) rotate(10deg); }
+      22% { opacity: 0.9; }
+      75% { opacity: 0.65; }
+      100% { opacity: 0; transform: translate(-14px, -24px) scale(1.05) rotate(-14deg); }
+    }
+
+    @keyframes musicNoteFloat3 {
+      0% { opacity: 0; transform: translate(-4px, 4px) scale(0.6) rotate(-8deg); }
+      25% { opacity: 0.9; }
+      78% { opacity: 0.6; }
+      100% { opacity: 0; transform: translate(6px, -26px) scale(1.05) rotate(12deg); }
+    }
+
+    /* =====================================================================
+       ปุ่มไอคอนช่องทางการติดต่อ (Facebook / LINE / Instagram)
+       ===================================================================== */
+    .contact-bar-pill {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .contact-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--color-pink-soft-ring);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 14px -6px rgba(242, 140, 184, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .contact-icon-btn:nth-child(odd) {
+      border-color: var(--color-pink-soft-ring);
+      box-shadow: 0 5px 14px -6px rgba(242, 140, 184, 0.42);
+    }
+
+    .contact-icon-btn:nth-child(even) {
+      border-color: var(--color-purple-soft-ring);
+      box-shadow: 0 5px 14px -6px rgba(181, 150, 240, 0.45);
+    }
+
+    .contact-icon-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .contact-icon-btn:nth-child(odd):hover {
+      border-color: var(--color-pink);
+      box-shadow: 0 8px 16px -6px rgba(242, 140, 184, 0.5);
+    }
+
+    .contact-icon-btn:nth-child(even):hover {
+      border-color: var(--color-purple);
+      box-shadow: 0 8px 16px -6px rgba(181, 150, 240, 0.52);
+    }
+
+    .contact-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* =====================================================================
+       กล่องคำพูดเหนือมาสคอต + ตัวมาสคอตลอยเบาๆ
+       ===================================================================== */
+    .mascot-review-btn {
+      touch-action: manipulation;
+      transition: transform 0.2s ease;
+    }
+
+    .mascot-review-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .mascot-review-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mascot-speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid var(--color-pink-border);
+      border-radius: 20px;
+      filter: drop-shadow(0 6px 14px rgba(214, 154, 198, 0.22));
+    }
+
+    .mascot-speech-tail {
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 11px;
+      pointer-events: none;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-gentle-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes bubblePop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-bubble-pop {
+      animation: bubblePop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       กล่องข้อความรีวิวแบบก้อนเดียวกันไร้รอยต่อ & ขนาดพอดีกับข้อความ
+       ===================================================================== */
+    .review-bubble-shell {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 22px;
+      filter: drop-shadow(0 6px 14px rgba(169, 138, 206, 0.14));
+      transition: transform 0.18s ease;
+    }
+
+    .review-bubble-shell:hover {
+      transform: translateY(-1px);
+    }
+
+    .review-bubble-purple {
+      background: var(--color-purple-bubble-bg);
+      border: 1.5px solid var(--color-purple-border);
+    }
+
+    .review-bubble-pink {
+      background: var(--color-pink-bubble-bg);
+      border: 1.5px solid var(--color-pink-border);
+    }
+
+    .review-tail-svg {
+      position: absolute;
+      bottom: 9px;
+      width: 13px;
+      height: 15px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .review-tail-right {
+      right: -11px;
+    }
+
+    .review-tail-left {
+      left: -11px;
+    }
+
+    /* =====================================================================
+       กรอบมือถือสำหรับการแสดงผลบน iPad / หน้าจอใหญ่ (มือถือยังคงเต็มจอปกติ)
+       ===================================================================== */
+    .phone-status-bar,
+    .phone-home-bar,
+    .phone-side-btn {
+      display: none;
+    }
+
+    .phone-frame-stage {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .phone-frame-bezel,
+    .phone-screen-viewport,
+    .phone-screen-scroll {
+      width: 100%;
+    }
+
+    /* รองรับตั้งแต่ 540px ขึ้นไป เพื่อให้แสดงกรอบมือถือบน iPad (รวมถึงหน้า Preview) และคอมพิวเตอร์ ส่วนมือถือยังคงเต็มจอปกติ */
+    @media (min-width: 540px) {
+      body.phone-frame-enabled {
+        height: 100dvh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 18% 20%, var(--color-pink-soft-ring) 0%, transparent 45%),
+          radial-gradient(circle at 82% 80%, var(--color-purple-soft-ring) 0%, transparent 48%),
+          linear-gradient(155deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+      }
+
+      body.phone-frame-enabled .phone-frame-stage {
+        min-height: 100dvh;
+        height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      body.phone-frame-enabled .phone-frame-bezel {
+        position: relative;
+        width: min(416px, calc(100vw - 36px));
+        max-width: 100%;
+        height: min(848px, calc(100dvh - 32px));
+        padding: 11px;
+        border-radius: 50px;
+        background: linear-gradient(145deg, #ffffff 0%, var(--color-pink-soft-ring) 46%, var(--color-purple-soft-ring) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 28px 65px -20px rgba(126, 94, 166, 0.4),
+          0 8px 24px -10px rgba(242, 140, 184, 0.3),
+          0 0 0 1px var(--color-purple-border),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.78);
+      }
+
+      body.phone-frame-enabled .phone-side-btn {
+        display: block;
+        position: absolute;
+        background: linear-gradient(180deg, #ffffff, var(--color-purple-soft-ring));
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(126, 94, 166, 0.2);
+      }
+
+      body.phone-frame-enabled .phone-btn-vol-up {
+        left: -4px;
+        top: 136px;
+        width: 4px;
+        height: 44px;
+      }
+
+      body.phone-frame-enabled .phone-btn-vol-down {
+        left: -4px;
+        top: 192px;
+        width: 4px;
+        height: 44px;
+      }
+
+      body.phone-frame-enabled .phone-btn-power {
+        right: -4px;
+        top: 164px;
+        width: 4px;
+        height: 64px;
+      }
+
+      body.phone-frame-enabled .phone-screen-viewport {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 42px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(165deg, var(--color-bg-top) 0%, #ffffff 42%, var(--color-bg-bottom) 100%);
+        box-shadow: inset 0 0 0 1px rgba(229, 216, 251, 0.6);
+      }
+
+      body.phone-frame-enabled .phone-status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px 6px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 20;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent);
+      }
+
+      body.phone-frame-enabled .phone-screen-scroll {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      body.phone-frame-enabled .phone-home-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 0 8px;
+        flex-shrink: 0;
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.65), transparent);
+      }
+
+      /* ปรับสัดส่วนองค์ประกอบภายในกรอบมือถือบน iPad ให้พอดีสวยงามไม่เบียดขอบ */
+      body.phone-frame-enabled .app-inner-container {
+        padding: 8px 14px 48px !important;
+      }
+
+      body.phone-frame-enabled .header-card-phone {
+        padding: 12px 14px !important;
+        margin-bottom: 20px !important;
+        border-radius: 26px !important;
+      }
+
+      body.phone-frame-enabled .header-row-phone {
+        gap: 10px !important;
+      }
+
+      body.phone-frame-enabled .header-logo-btn {
+        width: 62px !important;
+        height: 62px !important;
+      }
+
+      body.phone-frame-enabled .header-cd-btn {
+        width: 46px !important;
+        height: 46px !important;
+      }
+
+      body.phone-frame-enabled .header-cd-btn .cd-disc-ring {
+        padding: 3.5px !important;
+      }
+
+      body.phone-frame-enabled .cd-note-badge {
+        width: 19px !important;
+        height: 19px !important;
+        right: -3px !important;
+        bottom: -2px !important;
+      }
+
+      body.phone-frame-enabled .cd-note-badge svg {
+        width: 10px !important;
+        height: 10px !important;
+      }
+
+      body.phone-frame-enabled #shopNameDisplay {
+        font-size: 21px !important;
+        line-height: 1.2 !important;
+      }
+
+      body.phone-frame-enabled #shopSloganDisplay {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+
+      body.phone-frame-enabled .hero-grid-phone {
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-bottom: 24px !important;
+      }
+
+      body.phone-frame-enabled .hero-left-phone {
+        grid-column: span 7 / span 7 !important;
+      }
+
+      body.phone-frame-enabled .hero-right-phone {
+        grid-column: span 5 / span 5 !important;
+      }
+
+      body.phone-frame-enabled .hero-rating-heading {
+        font-size: 14px !important;
+      }
+
+      body.phone-frame-enabled #averageScoreBadge {
+        font-size: 11px !important;
+        padding: 2px 8px !important;
+      }
+
+      body.phone-frame-enabled .mascot-stage-box {
+        width: 144px !important;
+        height: 144px !important;
+      }
+
+      body.phone-frame-enabled .mascot-stage-img {
+        width: 144px !important;
+        height: 144px !important;
+      }
+
+      body.phone-frame-enabled #overallRatingIcons {
+        gap: 4px !important;
+      }
+
+      body.phone-frame-enabled #overallRatingIcons > span,
+      body.phone-frame-enabled #overallRatingIcons > svg {
+        width: 32px !important;
+        height: 32px !important;
+      }
+
+      body.phone-frame-enabled .review-article-right {
+        padding-left: 8px !important;
+        gap: 10px !important;
+      }
+
+      body.phone-frame-enabled .review-article-left {
+        padding-right: 8px !important;
+        gap: 10px !important;
+      }
+
+      body.phone-frame-enabled .review-avatar-box {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 13px !important;
+      }
+
+      body.phone-frame-enabled .review-content-col {
+        max-width: calc(100% - 50px) !important;
+      }
+
+      body.phone-frame-enabled .review-meta-row {
+        gap: 6px !important;
+        margin-bottom: 5px !important;
+      }
+
+      body.phone-frame-enabled .review-author-name {
+        font-size: 13px !important;
+      }
+
+      body.phone-frame-enabled .review-time-label {
+        font-size: 10px !important;
+      }
+
+      body.phone-frame-enabled .review-card-star {
+        width: 20px !important;
+        height: 20px !important;
+      }
+
+      body.phone-frame-enabled .review-bubble-shell {
+        padding: 10px 14px !important;
+        border-radius: 20px !important;
+      }
+
+      body.phone-frame-enabled .review-bubble-text {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+      }
+    }
+
+    /* =====================================================================
+       ลูกเล่นระดับดาวบนกล่องรีวิวดุ้กดิ้กน่ารัก
+       ===================================================================== */
+    .review-star-wiggle {
+      display: inline-flex;
+      transform-origin: center 75%;
+      animation: reviewStarDookDik 2.2s ease-in-out infinite;
+    }
+
+    .review-star-wiggle:nth-child(1) { animation-delay: 0s; }
+    .review-star-wiggle:nth-child(2) { animation-delay: 0.18s; }
+    .review-star-wiggle:nth-child(3) { animation-delay: 0.36s; }
+    .review-star-wiggle:nth-child(4) { animation-delay: 0.54s; }
+    .review-star-wiggle:nth-child(5) { animation-delay: 0.72s; }
+
+    @keyframes reviewStarDookDik {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      20% { transform: translateY(-2.5px) rotate(-7deg) scale(1.06); }
+      40% { transform: translateY(0px) rotate(6deg) scale(1); }
+      56% { transform: translateY(-1.5px) rotate(-3deg) scale(1.03); }
+      72% { transform: translateY(0px) rotate(0deg) scale(1); }
+    }
+
+    /* =====================================================================
+       ลูกเล่นระบบกำลังพิมพ์ข้อความรีวิว (Typing Dots + Typewriter Cursor)
+       ===================================================================== */
+    .typing-dots-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+      min-height: 22px;
+    }
+
+    .typing-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      background: var(--color-pink);
+      opacity: 0.45;
+      animation: typingDotBounce 1.1s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      background: var(--color-purple);
+      animation-delay: 0.16s;
+    }
+
+    .typing-dot:nth-child(3) {
+      background: var(--color-pink);
+      animation-delay: 0.32s;
+    }
+
+    @keyframes typingDotBounce {
+      0%, 80%, 100% {
+        transform: translateY(0px) scale(0.85);
+        opacity: 0.4;
+      }
+      40% {
+        transform: translateY(-4px) scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      border-radius: 999px;
+      background: var(--color-pink);
+      animation: typingCursorBlink 0.7s step-end infinite;
+    }
+
+    @keyframes typingCursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* =====================================================================
+       หน้าดาวน์โหลดเข้าเว็บ (Cute Loading Screen)
+       ===================================================================== */
+    #loadingOverlay {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #loadingOverlay.loading-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes loadingBarFill {
+      0% { width: 8%; }
+      55% { width: 72%; }
+      100% { width: 100%; }
+    }
+
+    .loading-bar-run {
+      animation: loadingBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .loading-icon-bounce {
+      animation: loadingIconBounce 1.15s ease-in-out infinite;
+    }
+
+    @keyframes loadingIconBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      45% { transform: translateY(-9px) scale(1.04); }
+      70% { transform: translateY(1px) scale(0.98); }
+    }
+
+    .loading-dot-jump {
+      animation: loadingDotJump 1s ease-in-out infinite;
+    }
+
+    .loading-dot-jump:nth-child(2) { animation-delay: 0.16s; }
+    .loading-dot-jump:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes loadingDotJump {
+      0%, 80%, 100% { transform: translateY(0px) scale(0.85); opacity: 0.45; }
+      40% { transform: translateY(-7px) scale(1.18); opacity: 1; }
+    }
+
+    .loading-heart-ring {
+      animation: loadingHeartRing 1.6s ease-out infinite;
+    }
+
+    @keyframes loadingHeartRing {
+      0% { transform: scale(0.86); opacity: 0.75; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .loading-sparkle-twinkle {
+      animation: loadingSparkleTwinkle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes loadingSparkleTwinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+      50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+    }
+
+    /* =====================================================================
+       เอฟเฟคตกแต่งลอย/โปรยบนหน้าเว็บ & การแตะหน้าจอฟุ้งๆ
+       ===================================================================== */
+    #ambientEffectsLayer,
+    #tapEffectsLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #ambientEffectsLayer {
+      z-index: 25;
+    }
+
+    #tapEffectsLayer {
+      z-index: 65;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      top: -40px;
+      will-change: transform, opacity;
+      user-select: none;
+      animation-name: ambientDrift;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes ambientDrift {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.72; }
+      100% {
+        transform: translate3d(var(--drift-x, 30px), 112vh, 0) rotate(var(--drift-rot, 240deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .tap-glow-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--color-pink-soft-ring) 0%, var(--color-purple-soft-ring) 55%, transparent 75%);
+      border: 1.5px solid var(--color-pink-border);
+      opacity: 0.9;
+      pointer-events: none;
+      animation: tapRingBloom 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes tapRingBloom {
+      0% { transform: scale(0.35); opacity: 0.92; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+
+    .tap-burst-item {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: tapParticleFly 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes tapParticleFly {
+      0% {
+        transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      70% { opacity: 0.88; }
+      100% {
+        transform: translate(-50%, -50%) translate3d(var(--tx, 0px), var(--ty, -36px), 0) scale(1.1) rotate(var(--tr, 25deg));
+        opacity: 0;
+      }
+    }
+
+    /* Scrollbar ละมุน */
+    .soft-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .soft-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: var(--color-purple-border);
+      border-radius: 999px;
+    }
+
+    /* Toast แจ้งเตือนแบบละมุน (ไม่ใช้ alert()) */
+    #toastBox {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-pink-200 selection:text-purple-900 phone-frame-enabled">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- เลเยอร์เอฟเฟคตกแต่งหน้าเว็บ & การแตะหน้าจอฟุ้งๆ -->
+  <div id="ambientEffectsLayer" aria-hidden="true"></div>
+  <div id="tapEffectsLayer" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       หน้าดาวน์โหลดเข้าเว็บ (Pastel Loading Screen)
+       ===================================================================== -->
+  <div
+    id="loadingOverlay"
+    class="fixed inset-0 z-[70] flex flex-col items-center justify-center p-6 text-center cursor-pointer"
+    style="background: linear-gradient(160deg, var(--color-bg-top) 0%, #ffffff 48%, var(--color-bg-bottom) 100%);"
+    onclick="window.hideLoadingOverlay && window.hideLoadingOverlay()"
+  >
+    <div id="loadingOverlayInner" class="relative flex flex-col items-center max-w-xs w-full">
+      <!-- เรนเดอร์รูปแบบหน้าดาวน์โหลดตามที่ตั้งค่าไว้ในหลังบ้าน -->
+    </div>
+  </div>
+
+  <!-- โครงครอบกรอบมือถือสำหรับ iPad / จอใหญ่ (มือถือแสดงเต็มจอปกติอัตโนมัติ) -->
+  <div class="phone-frame-stage">
+    <div class="phone-frame-bezel">
+      <!-- ปุ่มข้างกรอบมือถือ (แสดงเฉพาะบน iPad/จอใหญ่) -->
+      <span class="phone-side-btn phone-btn-vol-up" aria-hidden="true"></span>
+      <span class="phone-side-btn phone-btn-vol-down" aria-hidden="true"></span>
+      <span class="phone-side-btn phone-btn-power" aria-hidden="true"></span>
+
+      <div class="phone-screen-viewport">
+        <!-- แถบสถานะมือถือด้านบน (แสดงเฉพาะบน iPad/จอใหญ่) -->
+        <div class="phone-status-bar" aria-hidden="true">
+          <span id="phoneClockDisplay" class="font-display text-[11px] font-bold" style="color: var(--color-text);">21:05</span>
+          <div class="flex items-center gap-1.5" style="color: var(--color-text);">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" style="color: var(--color-pink);">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <div class="w-5 h-2.5 rounded-[4px] border flex items-center p-[1.5px]" style="border-color: var(--color-text);">
+              <div class="w-full h-full rounded-[2px]" style="background: var(--color-purple);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-screen-scroll soft-scroll">
+          <!-- คอนเทนเนอร์หลักของหน้าเว็บ -->
+          <div class="app-inner-container max-w-3xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-10 pb-20">
+
+            <!-- ===================================================================
+                 ส่วนที่ 1: แถบหัวเว็บด้านบน (Header Card)
+                 ซ้าย=โลโก้ (ใหญ่กว่าแผ่นเสียง แตะเข้าหลังบ้าน) | กลาง=ชื่อร้าน+สโลแกน | ขวา=แผ่นเสียงเล่นเพลง
+                 =================================================================== -->
+            <header class="header-card-phone pastel-card rounded-[28px] sm:rounded-[32px] px-4 sm:px-7 py-3.5 sm:py-5 mb-7 sm:mb-10">
+              <div class="header-row-phone flex items-center justify-between gap-3 sm:gap-5">
+
+                <!-- โลโก้วงกลมด้านซ้าย (ใหญ่กว่าแผ่นเสียง — แตะที่โลโก้เพื่อเข้าหลังบ้าน) -->
+                <div class="shrink-0">
+                  <button
+                    type="button"
+                    onclick="openAdminModal()"
+                    aria-label="แตะโลโก้เพื่อเปิดระบบหลังบ้านแอดมิน"
+                    title="แตะโลโก้เพื่อเปิดระบบหลังบ้าน (Admin Demo)"
+                    class="header-logo-btn logo-ring w-[68px] h-[68px] sm:w-20 sm:h-20 rounded-full block cursor-pointer focus:outline-none"
+                  >
+                    <div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
+                      <img
+                        id="shopLogoImg"
+                        src="https://i.postimg.cc/4N28vJF2/3.png"
+                        alt="โลโก้ร้าน Norivelle"
+                        class="w-full h-full object-cover"
+                        onerror="handleLogoError()"
+                      />
+                      <span
+                        id="shopLogoFallback"
+                        class="hidden font-display font-bold text-xl sm:text-2xl"
+                        style="color: var(--color-pink);"
+                      >N</span>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- ชื่อร้านและสโลแกนตรงกลาง -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1 min-w-0">
+                    <h1
+                      id="shopNameDisplay"
+                      class="shop-name-cute font-bold text-[22px] sm:text-[30px] leading-tight truncate"
+                    >
+                      Norivelle
+                    </h1>
+                    <span class="shrink-0 text-xs sm:text-base select-none" style="color: var(--color-pink);" aria-hidden="true">✦</span>
+                  </div>
+                  <p
+                    id="shopSloganDisplay"
+                    class="text-[11px] sm:text-sm mt-0.5 line-clamp-2 leading-snug"
+                    style="color: var(--color-text-muted);"
+                  >
+                    ความน่ารักที่ส่งต่อจากใจ รีวิวจริงจากคุณลูกค้าคนพิเศษ
+                  </p>
+                </div>
+
+                <!-- แผ่นเสียงสไตล์พาสเทลตามภาพตัวอย่าง — แตะเพื่อเปิด/หยุดเพลง -->
+                <div class="shrink-0 flex flex-col items-center">
+                  <div id="vinylPlayerWrap" class="vinyl-btn-wrap">
+                    <span class="music-note music-note-1" aria-hidden="true">♪</span>
+                    <span class="music-note music-note-2" aria-hidden="true">♫</span>
+                    <span class="music-note music-note-3" aria-hidden="true">♪</span>
+
+                    <button
+                      type="button"
+                      id="vinylPlayBtn"
+                      onclick="toggleMusicPlayback()"
+                      aria-label="เปิดหรือหยุดเพลงพื้นหลัง"
+                      title="แตะแผ่นเสียงเพื่อเปิด/หยุดเพลง"
+                      class="header-cd-btn cd-disc-outer w-12 h-12 sm:w-[58px] sm:h-[58px] flex items-center justify-center focus:outline-none cursor-pointer"
+                    >
+                      <span class="cd-disc-ring">
+                        <span class="cd-disc-art">
+                          <img
+                            id="vinylLogoImg"
+                            src="https://i.postimg.cc/4N28vJF2/3.png"
+                            alt="ภาพแผ่นเสียงร้าน"
+                            class="w-full h-full object-cover"
+                            onerror="handleVinylLogoError()"
+                          />
+                          <span
+                            id="vinylLogoFallback"
+                            class="hidden font-display font-bold text-sm"
+                            style="color: var(--color-pink);"
+                          >N</span>
+                          <span class="cd-center-donut" aria-hidden="true"></span>
+                        </span>
+                      </span>
+                    </button>
+
+                    <!-- ป้ายวงกลมโน้ตดนตรีมุมขวาล่างตามภาพตัวอย่าง -->
+                    <span id="vinylNoteBadge" class="cd-note-badge" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </header>
+
+            <!-- ===================================================================
+                 ส่วนที่ 2: โซนข้อมูลร้านและภาพประกอบ (2 คอลัมน์ตามแบบร่าง)
+                 ซ้าย=ปุ่มไอคอนติดต่อ + คะแนนรวม + ดาว 5 ดวง + รีวิวทั้งหมด | ขวา=มาสคอตคลิกเพื่อรีวิว
+                 =================================================================== -->
+            <section class="hero-grid-phone grid grid-cols-1 sm:grid-cols-12 items-center gap-6 sm:gap-4 mb-9 sm:mb-12 px-1">
+
+              <!-- คอลัมน์ซ้าย -->
+              <div class="hero-left-phone sm:col-span-7 flex flex-col items-center text-center order-1">
+                <!-- แถบปุ่มไอคอนช่องทางการติดต่อ (Facebook / LINE / Instagram) -->
+                <div
+                  id="contactIconsBar"
+                  class="contact-bar-pill inline-flex items-center justify-center gap-3 py-1 mb-5"
+                  aria-label="ช่องทางการติดต่อร้าน"
+                >
+                  <!-- เรนเดอร์ด้วย JS ตามลิงก์ที่ใส่ไว้ในหลังบ้าน -->
+                </div>
+
+                <!-- คะแนนรวมร้าน -->
+                <div class="flex items-center justify-center flex-nowrap gap-1.5 sm:gap-2 mb-2">
+                  <h2 class="hero-rating-heading font-display font-bold text-sm sm:text-lg whitespace-nowrap" style="color: var(--color-text);">
+                    คะแนนรวมร้าน
+                  </h2>
+                  <span
+                    id="averageScoreBadge"
+                    class="font-display font-bold text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0"
+                    style="background: var(--color-pink-soft); border-color: var(--color-pink-border); color: var(--color-text);"
+                  >
+                    5.0 / 5
+                  </span>
+                </div>
+
+                <!-- ระดับดาวรวม 5 ดวง (ขยายใหญ่ชัดเจน ล็อคขนาดตามระบบ) -->
+                <div
+                  id="overallRatingIcons"
+                  class="flex items-center justify-center gap-1.5 sm:gap-2 mb-3"
+                  aria-label="ระดับคะแนนรวมร้าน"
+                >
+                  <!-- เรนเดอร์ด้วย JS -->
+                </div>
+
+                <!-- รีวิวทั้งหมด -->
+                <p class="font-display text-sm sm:text-base" style="color: var(--color-text-muted);">
+                  รีวิวทั้งหมด
+                  <span id="totalReviewsCount" class="font-bold mx-1 text-base sm:text-lg" style="color: var(--color-text);">0</span>
+                  รีวิว
+                </p>
+              </div>
+
+              <!-- คอลัมน์ขวา: ภาพมาสคอตคลิกเพื่อเขียนรีวิว + กล่องข้อความเชิญชวน/ขอบคุณ -->
+              <div class="hero-right-phone sm:col-span-5 flex flex-col items-center justify-center order-2">
+                <button
+                  type="button"
+                  id="mascotReviewTrigger"
+                  onclick="openReviewModal()"
+                  aria-label="คลิกที่มาสคอตเพื่อเขียนรีวิวให้ร้าน"
+                  class="mascot-review-btn group flex flex-col items-center focus:outline-none cursor-pointer"
+                >
+                  <!-- กล่องข้อความด้านบนมาสคอต -->
+                  <div
+                    id="mascotSpeechBubble"
+                    class="mascot-speech-bubble px-3.5 py-2 mb-1 max-w-[220px] text-center"
+                  >
+                    <span
+                      id="mascotSpeechText"
+                      class="font-display font-semibold text-xs sm:text-sm leading-snug block"
+                      style="color: var(--color-text);"
+                    >
+                      คลิ๊กที่หนูเพื่อรีวิว
+                    </span>
+                    <!-- หางกล่องข้อความเชื่อมเป็นชิ้นเดียวชี้ลงหามาสคอต -->
+                    <svg class="mascot-speech-tail" viewBox="0 0 16 11" fill="none" aria-hidden="true">
+                      <path d="M1.5 0 L14.5 0 L13.2 2.2 C11.2 5.2 9.4 8.2 8 9.6 C6.6 8.2 4.8 5.2 2.8 2.2 Z" fill="#ffffff" />
+                      <path d="M2.6 1.7 C4.7 5.1 6.5 8.1 8 9.6 C9.5 8.1 11.3 5.1 13.4 1.7" stroke="var(--color-pink-border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+
+                  <!-- ตัวมาสคอต (ขยายใหญ่เด่นชัด) -->
+                  <div class="mascot-stage-box relative flex items-center justify-center w-52 h-52 sm:w-64 sm:h-64 animate-gentle-float">
+                    <div
+                      class="absolute inset-5 rounded-full blur-2xl opacity-30 pointer-events-none transition-opacity group-hover:opacity-45"
+                      style="background: radial-gradient(circle, var(--color-pink-soft-ring) 0%, var(--color-purple-soft-ring) 55%, transparent 78%);"
+                    ></div>
+
+                    <img
+                      id="mascotCustomImg"
+                      src="https://i.postimg.cc/FFL0R3MX/IMG-7314-4-20261125013557.png"
+                      alt="มาสคอตร้าน Norivelle คลิกเพื่อเขียนรีวิว"
+                      class="mascot-stage-img relative z-10 w-52 h-52 sm:w-64 sm:h-64 scale-110 object-contain drop-shadow-md rounded-3xl select-none"
+                      onerror="handleMascotError()"
+                    />
+
+                    <!-- ภาพสำรองกรณีรูปโหลดไม่ขึ้น -->
+                    <div
+                      id="mascotFallbackCard"
+                      class="hidden relative z-10 w-40 h-40 rounded-3xl bg-white/90 border-2 border-dashed flex flex-col items-center justify-center p-3 text-center"
+                      style="border-color: var(--color-pink-border);"
+                    >
+                      <span class="text-4xl mb-1">🐰</span>
+                      <span class="text-[11px] font-display" style="color: var(--color-text-muted);">ภาพมาสคอต (Demo)</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            <!-- ===================================================================
+                 ส่วนที่ 3: รายการรีวิวแบบกล่องข้อความสลับ ขวา -> ซ้าย -> ขวา -> ซ้าย
+                 =================================================================== -->
+            <main aria-label="รายการรีวิวจากลูกค้า">
+              <div id="reviewsFeed" class="space-y-6 sm:space-y-7">
+                <!-- เรนเดอร์รายการรีวิวด้วย JavaScript -->
+              </div>
+            </main>
+
+            <!-- ส่วนท้ายเว็บแบบมินิมอล -->
+            <footer class="mt-14 text-center text-xs" style="color: var(--color-text-muted);">
+              <p id="footerBrandText" class="font-display">Norivelle • Review Showcase (Demo)</p>
+              <p class="mt-1 opacity-75">เวอร์ชันทดลอง — ข้อมูลบันทึกชั่วคราวในเบราว์เซอร์นี้เท่านั้น</p>
+            </footer>
+
+          </div>
+        </div>
+
+        <!-- ขีดแถบ Home Indicator ด้านล่างกรอบมือถือ (แสดงเฉพาะบน iPad/จอใหญ่) -->
+        <div class="phone-home-bar" aria-hidden="true">
+          <div class="w-28 h-1 rounded-full opacity-45" style="background: var(--color-text);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: หน้าต่างเขียนรีวิวสำหรับลูกค้า (เปิดเมื่อคลิกมาสคอต)
+       ===================================================================== -->
+  <div
+    id="reviewModal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-purple-950/25 backdrop-blur-sm"
+    onclick="if(event.target === this) closeModal('reviewModal')"
+  >
+    <div class="pastel-card w-full sm:max-w-md rounded-t-[32px] sm:rounded-[32px] overflow-hidden max-h-[92dvh] flex flex-col">
+      <!-- แถบหัวหน้าต่างสไตล์พาสเทลน่ารัก -->
+      <div
+        class="relative px-5 pt-5 pb-4 border-b shrink-0"
+        style="background: linear-gradient(135deg, var(--color-pink-bubble-bg) 0%, #ffffff 55%, var(--color-purple-bubble-bg) 100%); border-color: var(--color-purple-border);"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div
+              class="w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center bg-white border shadow-sm"
+              style="border-color: var(--color-pink-border);"
+            >
+              <span class="text-xl" aria-hidden="true">💌</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg leading-tight" style="color: var(--color-text);">
+                เขียนรีวิวให้ร้าน
+              </h3>
+              <p class="text-xs mt-0.5 truncate" style="color: var(--color-text-muted);">
+                ส่งต่อความน่ารักและกำลังใจให้ร้านได้เลยนะคะ ✦
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal('reviewModal')"
+            aria-label="ปิดหน้าต่างเขียนรีวิว"
+            class="w-9 h-9 rounded-full bg-white/95 border flex items-center justify-center text-lg shrink-0 shadow-sm hover:bg-pink-50 active:scale-95 transition cursor-pointer"
+            style="border-color: var(--color-pink-border); color: var(--color-text);"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+
+      <!-- เนื้อหาฟอร์มกรอกรีวิว -->
+      <form id="reviewForm" onsubmit="submitReviewForm(event)" class="p-5 space-y-4 overflow-y-auto soft-scroll">
+        <!-- ส่วนที่ 1: เลือกระดับดาว -->
+        <div
+          class="text-center px-4 py-4 rounded-[24px] border"
+          style="background: linear-gradient(180deg, var(--color-pink-bubble-bg) 0%, #ffffff 100%); border-color: var(--color-pink-border);"
+        >
+          <label class="block font-display text-xs sm:text-sm font-bold mb-2.5" style="color: var(--color-text);">
+            ให้คะแนนความประทับใจ
+          </label>
+          <div id="reviewStarPicker" class="flex items-center justify-center gap-1.5 sm:gap-2">
+            <!-- เรนเดอร์ด้วย JS -->
+          </div>
+          <div class="mt-2.5 flex justify-center">
+            <span
+              id="reviewStarLabel"
+              class="inline-flex items-center px-3 py-1 rounded-full text-xs font-display font-semibold border bg-white/95"
+              style="color: var(--color-pink); border-color: var(--color-pink-border);"
+            >
+              5 ดาว — ประทับใจมากที่สุด!
+            </span>
+          </div>
+        </div>
+
+        <!-- ส่วนที่ 2: ชื่อและข้อความรีวิวจัดเรียงเป็นระเบียบ -->
+        <div class="p-4 rounded-[24px] bg-white/85 border space-y-3.5" style="border-color: var(--color-purple-border);">
+          <div>
+            <label for="reviewerNameInput" class="flex items-center gap-1.5 text-xs font-display font-semibold mb-1.5" style="color: var(--color-text);">
+              <span aria-hidden="true">🎀</span>
+              <span>ชื่อของคุณ</span>
+            </label>
+            <input
+              id="reviewerNameInput"
+              type="text"
+              required
+              maxlength="40"
+              placeholder="เช่น น้องมิ้นท์, คุณแพรว..."
+              class="w-full px-3.5 py-2.5 rounded-2xl border bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-200 transition"
+              style="border-color: var(--color-purple-border);"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="reviewMessageInput" class="flex items-center gap-1.5 text-xs font-display font-semibold" style="color: var(--color-text);">
+                <span aria-hidden="true">💭</span>
+                <span>ข้อความรีวิว</span>
+              </label>
+              <span id="reviewCharCount" class="text-[11px]" style="color: var(--color-text-muted);">0 / 320</span>
+            </div>
+            <textarea
+              id="reviewMessageInput"
+              rows="3"
+              required
+              maxlength="320"
+              oninput="updateReviewCharCount()"
+              placeholder="เล่าความประทับใจ สินค้า หรือการบริการได้เลยค่ะ..."
+              class="w-full px-3.5 py-2.5 rounded-2xl border bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-200 resize-none transition"
+              style="border-color: var(--color-purple-border);"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- ส่วนที่ 3: รูปโปรไฟล์ (ไม่บังคับ) -->
+        <div
+          class="flex items-center gap-3 p-3.5 rounded-[22px] border"
+          style="background: var(--color-purple-bubble-bg); border-color: var(--color-purple-border);"
+        >
+          <div
+            id="reviewAvatarPreview"
+            class="w-12 h-12 rounded-full shrink-0 overflow-hidden flex items-center justify-center font-display font-bold text-base border-2 bg-white shadow-sm"
+            style="border-color: var(--color-pink-soft-ring); color: var(--color-pink);"
+          >
+            ✿
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-display font-semibold" style="color: var(--color-text);">รูปโปรไฟล์ (ไม่บังคับ)</p>
+            <p class="text-[11px] leading-snug" style="color: var(--color-text-muted);">ไม่ใส่ก็ได้ค่ะ ระบบจะใส่อักษรย่อพาสเทลให้</p>
+          </div>
+          <label
+            class="cursor-pointer px-3.5 py-2 rounded-full text-xs font-display font-semibold bg-white border shrink-0 shadow-sm hover:bg-pink-50 active:scale-95 transition"
+            style="border-color: var(--color-pink-border); color: var(--color-text);"
+          >
+            เลือกรูป
+            <input id="reviewAvatarFile" type="file" accept="image/*" class="hidden" onchange="handleReviewAvatarUpload(event)" />
+          </label>
+          <button
+            type="button"
+            id="clearReviewAvatarBtn"
+            onclick="clearReviewAvatar()"
+            class="hidden px-2.5 py-2 rounded-full text-xs border bg-white hover:bg-rose-50 text-rose-500 cursor-pointer"
+            style="border-color: var(--color-pink-border);"
+          >
+            ลบ
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-pastel-primary w-full py-3.5 rounded-full font-display font-bold text-sm sm:text-base cursor-pointer"
+        >
+          ส่งรีวิวให้ร้าน 💖
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: แผงจัดการหลังบ้าน (Admin Demo — เปิดเมื่อแตะที่โลโก้ร้าน)
+       ===================================================================== -->
+  <div
+    id="adminModal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-purple-950/30 backdrop-blur-sm"
+    onclick="if(event.target === this) closeModal('adminModal')"
+  >
+    <div class="pastel-card w-full sm:max-w-2xl rounded-t-[28px] sm:rounded-[28px] p-4 sm:p-6 max-h-[92dvh] flex flex-col">
+      <!-- ส่วนหัวแผงหลังบ้าน -->
+      <div class="flex items-start justify-between gap-3 pb-3 border-b shrink-0" style="border-color: var(--color-purple-border);">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="font-display font-bold text-lg" style="color: var(--color-text);">ระบบหลังบ้านแอดมิน</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Demo Mode
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs mt-0.5" style="color: var(--color-text-muted);">
+            โหมดทดสอบหน้าเว็บ — บันทึกชั่วคราวในเบราว์เซอร์นี้เท่านั้น ยังไม่ได้เชื่อมฐานข้อมูลหรือระบบล็อกอินจริง
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('adminModal')"
+          aria-label="ปิดหน้าต่างหลังบ้าน"
+          class="w-10 h-10 rounded-full bg-white/90 border flex items-center justify-center text-lg shrink-0 hover:bg-pink-50 transition"
+          style="border-color: var(--color-purple-border); color: var(--color-text);"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- แท็บเมนูหลังบ้าน -->
+      <div class="flex items-center gap-2 py-3 overflow-x-auto soft-scroll shrink-0">
+        <button
+          type="button"
+          id="adminTabBtnReviews"
+          onclick="switchAdminTab('reviews')"
+          class="font-display text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span>จัดการรีวิว</span>
+          <span id="adminPendingBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400 text-white leading-none">0</span>
+        </button>
+        <button
+          type="button"
+          id="adminTabBtnBrand"
+          onclick="switchAdminTab('brand')"
+          class="font-display text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition cursor-pointer"
+        >
+          ชื่อร้าน &amp; คลัง PNG
+        </button>
+        <button
+          type="button"
+          id="adminTabBtnEffects"
+          onclick="switchAdminTab('effects')"
+          class="font-display text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition cursor-pointer"
+        >
+          เพลง &amp; ลูกเล่น
+        </button>
+        <button
+          type="button"
+          id="adminTabBtnTheme"
+          onclick="switchAdminTab('theme')"
+          class="font-display text-xs sm:text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap transition cursor-pointer"
+        >
+          โทนสีเว็บไซต์
+        </button>
+      </div>
+
+      <!-- เนื้อหาแต่ละแท็บ -->
+      <div class="flex-1 overflow-y-auto soft-scroll pr-0.5 space-y-4">
+
+        <!-- แท็บ 1: จัดการรีวิว -->
+        <div id="adminTabReviews" class="space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="text-xs" style="color: var(--color-text-muted);">รีวิวต่ำกว่า 4 ดาวจะเข้ามารออนุมัติที่นี่ก่อน สามารถกดอนุมัติ ซ่อน หรือลบได้ทันที</p>
+            <button
+              type="button"
+              onclick="requestResetDemo()"
+              class="text-xs px-3 py-1.5 rounded-full border bg-white hover:bg-rose-50 text-rose-500 transition cursor-pointer"
+              style="border-color: var(--color-pink-border);"
+            >
+              รีเซ็ตข้อมูล Demo ทั้งหมด
+            </button>
+          </div>
+          <div id="adminReviewsList" class="space-y-2.5">
+            <!-- เรนเดอร์ด้วย JS -->
+          </div>
+        </div>
+
+        <!-- แท็บ 2: ชื่อร้าน, ช่องทางติดต่อ & คลังรูป PNG -->
+        <div id="adminTabBrand" class="hidden space-y-4">
+          <!-- ข้อมูลร้าน & ช่องทางติดต่อ -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <h4 class="font-display font-semibold text-sm">ข้อมูลร้านและช่องทางการติดต่อ</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ชื่อร้าน</label>
+                <input
+                  id="adminShopName"
+                  type="text"
+                  maxlength="40"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">สโลแกนร้าน</label>
+                <input
+                  id="adminShopSlogan"
+                  type="text"
+                  maxlength="100"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ข้อความมาสคอต (ชวนรีวิว)</label>
+                <input
+                  id="adminMascotInviteText"
+                  type="text"
+                  maxlength="60"
+                  placeholder="คลิ๊กที่หนูเพื่อรีวิว"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ข้อความมาสคอต (หลังส่งรีวิว)</label>
+                <input
+                  id="adminMascotThankText"
+                  type="text"
+                  maxlength="60"
+                  placeholder="ขอบคุณสำหรับรีวิวมากๆค้าบ💖"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ลิงก์ Facebook</label>
+                <input
+                  id="adminContactSocial"
+                  type="text"
+                  placeholder="https://facebook.com/..."
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ลิงก์ LINE</label>
+                <input
+                  id="adminContactLine"
+                  type="text"
+                  placeholder="https://line.me/..."
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ลิงก์ Instagram</label>
+                <input
+                  id="adminContactIg"
+                  type="text"
+                  placeholder="https://instagram.com/..."
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateBrandInfo()"
+                />
+              </div>
+            </div>
+            <p class="text-[11px]" style="color: var(--color-text-muted);">
+              * ลบข้อความในช่องใดออก ปุ่มไอคอนของช่องทางนั้นบนหน้าเว็บจะซ่อนให้อัตโนมัติค่ะ
+            </p>
+          </div>
+
+          <!-- เปลี่ยนรูป PNG ต่างๆ -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-4" style="border-color: var(--color-purple-border);">
+            <h4 class="font-display font-semibold text-sm">เปลี่ยนรูปภาพ PNG (โลโก้ / แผ่นเสียง / มาสคอต / ดาวคะแนน)</h4>
+
+            <!-- 1. โลโก้ร้าน -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-medium">โลโก้ร้าน (วงกลมด้านซ้ายบน — แตะเข้าหลังบ้าน)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="adminLogoUrl"
+                  type="url"
+                  placeholder="วางลิงก์รูป PNG โลโก้..."
+                  class="flex-1 px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  onchange="updateImageAssetUrl('logoUrl', this.value)"
+                />
+                <div class="flex gap-1.5">
+                  <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-medium bg-pink-50 border text-center" style="border-color: var(--color-pink-border);">
+                    อัปโหลด PNG
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAdminImageUpload(event, 'logoUrl')" />
+                  </label>
+                  <button
+                    type="button"
+                    onclick="resetAssetToDefault('logoUrl')"
+                    class="px-3 py-2 rounded-xl text-xs border bg-white hover:bg-purple-50 cursor-pointer"
+                    style="border-color: var(--color-purple-border);"
+                  >
+                    ค่าเริ่มต้น
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ภาพปกในแผ่นเสียง -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-medium">ภาพในแผ่นเสียง (ว่างไว้จะใช้รูปโลโก้ร้านอัตโนมัติ)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="adminDiscCoverUrl"
+                  type="url"
+                  placeholder="วางลิงก์รูป PNG ปกแผ่นเสียง..."
+                  class="flex-1 px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  onchange="updateImageAssetUrl('discCoverUrl', this.value)"
+                />
+                <div class="flex gap-1.5">
+                  <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-medium bg-pink-50 border text-center" style="border-color: var(--color-pink-border);">
+                    อัปโหลด PNG
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAdminImageUpload(event, 'discCoverUrl')" />
+                  </label>
+                  <button
+                    type="button"
+                    onclick="resetAssetToDefault('discCoverUrl')"
+                    class="px-3 py-2 rounded-xl text-xs border bg-white hover:bg-purple-50 cursor-pointer"
+                    style="border-color: var(--color-purple-border);"
+                  >
+                    ใช้โลโก้
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. มาสคอตรีวิว -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-medium">รูปมาสคอตรีวิว (ฝั่งขวา)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="adminMascotUrl"
+                  type="url"
+                  placeholder="วางลิงก์รูป PNG มาสคอต..."
+                  class="flex-1 px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  onchange="updateImageAssetUrl('mascotUrl', this.value)"
+                />
+                <div class="flex gap-1.5">
+                  <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-medium bg-pink-50 border text-center" style="border-color: var(--color-pink-border);">
+                    อัปโหลด PNG
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAdminImageUpload(event, 'mascotUrl')" />
+                  </label>
+                  <button
+                    type="button"
+                    onclick="resetAssetToDefault('mascotUrl')"
+                    class="px-3 py-2 rounded-xl text-xs border bg-white hover:bg-purple-50 cursor-pointer"
+                    style="border-color: var(--color-purple-border);"
+                  >
+                    ค่าเริ่มต้น
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. รูป PNG ระดับดาว -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-medium">รูป PNG ระดับดาว (ล็อคขนาดตามระบบ)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="adminRatingIconUrl"
+                  type="url"
+                  placeholder="วางลิงก์รูป PNG ดาว..."
+                  class="flex-1 px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  onchange="updateImageAssetUrl('ratingIconUrl', this.value)"
+                />
+                <div class="flex gap-1.5">
+                  <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-medium bg-pink-50 border text-center" style="border-color: var(--color-pink-border);">
+                    อัปโหลด PNG
+                    <input type="file" accept="image/*" class="hidden" onchange="handleAdminImageUpload(event, 'ratingIconUrl')" />
+                  </label>
+                  <button
+                    type="button"
+                    onclick="resetAssetToDefault('ratingIconUrl')"
+                    class="px-3 py-2 rounded-xl text-xs border bg-white hover:bg-purple-50 cursor-pointer"
+                    style="border-color: var(--color-purple-border);"
+                  >
+                    ค่าเริ่มต้น
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- คลังรูป PNG ส่วนตัว -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display font-semibold text-sm">คลังรูป PNG ของร้าน</h4>
+                <p class="text-[11px]" style="color: var(--color-text-muted);">อัปโหลดรูป PNG จากเครื่องเก็บไว้ในคลัง แล้วเลือกนำไปใช้ตกแต่งส่วนต่างๆ ได้เลย</p>
+              </div>
+              <label class="btn-pastel-primary cursor-pointer px-3.5 py-2 rounded-full text-xs font-display font-semibold">
+                + เพิ่มรูป PNG เข้าคลัง
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handlePngLibraryUpload(event)" />
+              </label>
+            </div>
+            <div id="pngLibraryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- เรนเดอร์คลังรูป PNG ด้วย JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- แท็บ 3: เพลงพื้นหลัง, หน้าดาวน์โหลด, เอฟเฟคตกแต่ง, แตะหน้าจอฟุ้งๆ และกรอบมือถือ iPad -->
+        <div id="adminTabEffects" class="hidden space-y-4">
+
+          <!-- 1. เปลี่ยนเพลงพื้นหลัง -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="font-display font-semibold text-sm">เพลงพื้นหลัง (แตะแผ่นเสียงมุมขวาบนเพื่อเล่น/หยุด)</h4>
+              <button
+                type="button"
+                id="adminMusicToggleBtn"
+                onclick="toggleMusicPlayback()"
+                class="px-3.5 py-1.5 rounded-full text-xs font-display font-semibold border bg-pink-50 hover:bg-pink-100 transition cursor-pointer"
+                style="border-color: var(--color-pink-border); color: var(--color-text);"
+              >
+                ▶ ทดลองเล่นเพลง
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">เลือกทำนองเพลงพาสเทล</label>
+                <select
+                  id="adminMusicTrackSelect"
+                  onchange="updateMusicSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="musicbox">กล่องดนตรีละมุน (Pastel Music Box)</option>
+                  <option value="lullaby">ฝันหวานลาเวนเดอร์ (Dreamy Lullaby)</option>
+                  <option value="cafe">คาเฟ่สีชมพู (Sweet Pastel Cafe)</option>
+                  <option value="starry">ดวงดาวพริบพราว (Starry Chimes)</option>
+                  <option value="custom">ใช้ไฟล์เพลงที่อัปโหลดเอง</option>
+                  <option value="off">ปิดเสียงเพลง</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">
+                  ระดับเสียงเพลง (<span id="adminMusicVolumeLabel">45%</span>)
+                </label>
+                <input
+                  id="adminMusicVolume"
+                  type="range"
+                  min="5"
+                  max="100"
+                  value="45"
+                  oninput="updateMusicSettings()"
+                  class="w-full accent-pink-400 cursor-pointer mt-2"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl text-xs font-medium bg-pink-50 border text-center shrink-0" style="border-color: var(--color-pink-border);">
+                อัปโหลดไฟล์เพลง (.mp3 / .m4a / .wav)
+                <input type="file" accept="audio/*" class="hidden" onchange="handleCustomAudioUpload(event)" />
+              </label>
+              <span id="adminCustomAudioName" class="text-[11px] truncate" style="color: var(--color-text-muted);">
+                ยังไม่ได้เลือกไฟล์เพลง (ไฟล์เพลงจากเครื่องเล่นได้ในเซสชันนี้)
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. หน้าดาวน์โหลดเข้าเว็บ (Loading Screen) -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="font-display font-semibold text-sm">หน้าดาวน์โหลดเข้าเว็บ (Loading Screen)</h4>
+              <button
+                type="button"
+                onclick="previewLoadingScreen()"
+                class="px-3.5 py-1.5 rounded-full text-xs font-display font-semibold border bg-purple-50 hover:bg-purple-100 transition cursor-pointer"
+                style="border-color: var(--color-purple-border); color: var(--color-text);"
+              >
+                ดูตัวอย่างหน้าโหลด
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border text-xs cursor-pointer" style="border-color: var(--color-purple-border);">
+                <span>เปิดใช้งานหน้าโหลดเมื่อเข้าเว็บ</span>
+                <input id="adminLoadingEnabled" type="checkbox" class="w-4 h-4 accent-pink-400" onchange="updateLoadingSettings()" />
+              </label>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">รูปแบบหน้าดาวน์โหลด</label>
+                <select
+                  id="adminLoadingStyle"
+                  onchange="updateLoadingSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="pastel-bar">แถบโหลดพาสเทล (คลาสสิก)</option>
+                  <option value="bouncy-dots">จุดเด้งดุ้กดิ้กน่ารัก</option>
+                  <option value="vinyl-spin">แผ่นเสียงหมุน + โน้ตดนตรี</option>
+                  <option value="sparkle-card">การ์ดกระจกวิ้งค์พาสเทล</option>
+                  <option value="heart-pulse">วงแสงหัวใจเต้นฟุ้งๆ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">รูปที่แสดงบนหน้าโหลด</label>
+                <select
+                  id="adminLoadingImageSource"
+                  onchange="updateLoadingSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="logo">ใช้โลโก้ร้าน</option>
+                  <option value="mascot">ใช้รูปมาสคอต</option>
+                  <option value="custom">ใช้รูป PNG ที่เลือกจากคลัง</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">หัวข้อหน้าดาวน์โหลด (ว่างไว้จะใช้ชื่อร้าน)</label>
+                <input
+                  id="adminLoadingTitle"
+                  type="text"
+                  maxlength="40"
+                  placeholder="เช่น Norivelle หรือ ยินดีต้อนรับค่ะ"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                  oninput="updateLoadingSettings()"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ข้อความหน้าดาวน์โหลด</label>
+              <input
+                id="adminLoadingMessage"
+                type="text"
+                maxlength="80"
+                placeholder="กำลังเตรียมความน่ารักของร้านสักครู่นะคะ..."
+                class="w-full px-3.5 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                style="border-color: var(--color-purple-border);"
+                oninput="updateLoadingSettings()"
+              />
+            </div>
+          </div>
+
+          <!-- 3. เอฟเฟคตกแต่งพื้นหลัง & การแตะหน้าจอฟุ้งๆ -->
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <h4 class="font-display font-semibold text-sm">เอฟเฟคตกแต่ง &amp; การแตะหน้าจอฟุ้งๆ</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">เอฟเฟคลอย/โปรยบนหน้าเว็บ</label>
+                <select
+                  id="adminAmbientStyle"
+                  onchange="updateEffectsSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="sparkles">ประกายวิ้งค์พาสเทล (✨)</option>
+                  <option value="petals">กลีบดอกไม้โปรย (🌸)</option>
+                  <option value="hearts">หัวใจพาสเทลลอยฟุ้ง (💖)</option>
+                  <option value="bubbles">ฟองสบู่ละมุน (🫧)</option>
+                  <option value="png">ใช้รูป PNG ที่เลือกจากคลัง</option>
+                  <option value="none">ปิดเอฟเฟคพื้นหลัง</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">ความหนาแน่นเอฟเฟค</label>
+                <select
+                  id="adminAmbientDensity"
+                  onchange="updateEffectsSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="light">เบาๆ มินิมอล</option>
+                  <option value="medium">พอดีๆ น่ารัก</option>
+                  <option value="high">ฟุ้งๆ จัดเต็ม</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style="color: var(--color-text-muted);">เอฟเฟคการแตะหน้าจอฟุ้งๆ</label>
+                <select
+                  id="adminTapStyle"
+                  onchange="updateEffectsSettings()"
+                  class="w-full px-3 py-2 rounded-xl border text-base sm:text-xs bg-white"
+                  style="border-color: var(--color-purple-border);"
+                >
+                  <option value="dreamy">ละอองแสง + วิ้งค์พาสเทลฟุ้งๆ</option>
+                  <option value="hearts">หัวใจพาสเทลกระจายฟุ้งๆ</option>
+                  <option value="notes">โน้ตดนตรีพาสเทลฟุ้งๆ</option>
+                  <option value="png">ใช้รูป PNG ที่เลือกจากคลัง</option>
+                  <option value="none">ปิดเอฟเฟคแตะหน้าจอ</option>
+                </select>
+              </div>
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border text-xs cursor-pointer self-end" style="border-color: var(--color-purple-border);">
+                <span>กรอบมือถือบน iPad / จอใหญ่</span>
+                <input id="adminIpadFrameEnabled" type="checkbox" class="w-4 h-4 accent-pink-400" onchange="updateEffectsSettings()" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- แท็บ 4: โทนสีเว็บไซต์ -->
+        <div id="adminTabTheme" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <h4 class="font-display font-semibold text-sm">ชุดโทนสีพาสเทลสำเร็จรูป</h4>
+            <div id="themePresetsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- เรนเดอร์ด้วย JS -->
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/80 border space-y-3" style="border-color: var(--color-purple-border);">
+            <h4 class="font-display font-semibold text-sm">ปรับแต่งสีเองแบบละเอียด</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border" style="border-color: var(--color-purple-border);">
+                <span>สีหลักชมพู</span>
+                <input id="colorPickerPink" type="color" class="w-8 h-8 rounded-lg cursor-pointer border-0" oninput="updateCustomThemeColor()" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border" style="border-color: var(--color-purple-border);">
+                <span>สีรองม่วง</span>
+                <input id="colorPickerPurple" type="color" class="w-8 h-8 rounded-lg cursor-pointer border-0" oninput="updateCustomThemeColor()" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border" style="border-color: var(--color-purple-border);">
+                <span>สีตัวอักษร</span>
+                <input id="colorPickerText" type="color" class="w-8 h-8 rounded-lg cursor-pointer border-0" oninput="updateCustomThemeColor()" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border" style="border-color: var(--color-purple-border);">
+                <span>พื้นหลังบน</span>
+                <input id="colorPickerBgTop" type="color" class="w-8 h-8 rounded-lg cursor-pointer border-0" oninput="updateCustomThemeColor()" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border" style="border-color: var(--color-purple-border);">
+                <span>พื้นหลังล่าง</span>
+                <input id="colorPickerBgBottom" type="color" class="w-8 h-8 rounded-lg cursor-pointer border-0" oninput="updateCustomThemeColor()" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: ยืนยันการลบรีวิว (ใช้แทน confirm())
+       ===================================================================== -->
+  <div
+    id="confirmDeleteModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm"
+    onclick="if(event.target === this) closeModal('confirmDeleteModal')"
+  >
+    <div class="pastel-card w-full max-w-xs rounded-[24px] p-5 text-center space-y-4">
+      <h4 class="font-display font-bold text-base">ยืนยันการลบรีวิว</h4>
+      <p class="text-xs" style="color: var(--color-text-muted);">ต้องการลบรีวิวนี้ใช่ไหมคะ? การลบจะไม่สามารถย้อนกลับได้ในโหมด Demo</p>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          onclick="closeModal('confirmDeleteModal')"
+          class="flex-1 py-2.5 rounded-xl border bg-white text-xs font-medium cursor-pointer"
+          style="border-color: var(--color-purple-border);"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          onclick="confirmDeleteReview()"
+          class="flex-1 py-2.5 rounded-xl bg-rose-400 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer"
+        >
+          ลบรีวิว
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: ยืนยันรีเซ็ตข้อมูล Demo ทั้งหมด (ใช้แทน confirm())
+       ===================================================================== -->
+  <div
+    id="confirmResetModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm"
+    onclick="if(event.target === this) closeModal('confirmResetModal')"
+  >
+    <div class="pastel-card w-full max-w-xs rounded-[24px] p-5 text-center space-y-4">
+      <h4 class="font-display font-bold text-base">รีเซ็ตข้อมูล Demo</h4>
+      <p class="text-xs" style="color: var(--color-text-muted);">ต้องการคืนค่ารีวิว รูปภาพ โทนสี และลูกเล่นกลับเป็นค่าเริ่มต้นทั้งหมดใช่ไหมคะ?</p>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          onclick="closeModal('confirmResetModal')"
+          class="flex-1 py-2.5 rounded-xl border bg-white text-xs font-medium cursor-pointer"
+          style="border-color: var(--color-purple-border);"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetDemo()"
+          class="flex-1 py-2.5 rounded-xl bg-rose-400 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer"
+        >
+          รีเซ็ตทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST: กล่องแจ้งเตือนแบบน่ารักด้านล่างหน้าจอ (ใช้แทน alert())
+       ===================================================================== -->
+  <div
+    id="toastBox"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-[80] px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-semibold shadow-lg border bg-white/95"
+    style="border-color: var(--color-pink-border); color: var(--color-text);"
+    role="status"
+    aria-live="polite"
+  >
+    แจ้งเตือน
+  </div>
+
+  <script>
+    /* =====================================================================
+       ค่าคงที่และข้อมูลเริ่มต้นของเว็บไซต์ Norivelle (Demo Version)
+       ===================================================================== */
+    const STORAGE_KEY = 'norivelle_review_demo_state_v1';
+    const DEFAULT_LOGO_URL = 'https://i.postimg.cc/4N28vJF2/3.png';
+    const DEFAULT_MASCOT_URL = 'https://i.postimg.cc/FFL0R3MX/IMG-7314-4-20261125013557.png';
+    const DEFAULT_RATING_ICON_URL = 'https://i.postimg.cc/TYcLL9C3/1.png';
+
+    const THEME_PRESETS = [
+      { name: 'Norivelle ชมพู-ม่วง', pink: '#f28cb8', purple: '#b596f0', text: '#4a3958', bgTop: '#fffafd', bgBottom: '#f6f0ff' },
+      { name: 'ซากุระพีชละมุน', pink: '#f59bb2', purple: '#f3b7d4', text: '#573d4a', bgTop: '#fffafb', bgBottom: '#fff0f5' },
+      { name: 'ลาเวนเดอร์-ฟ้าพาสเทล', pink: '#a9c8f7', purple: '#b8a2f5', text: '#3d3c5c', bgTop: '#f9fbff', bgBottom: '#f3f0ff' },
+      { name: 'เบอร์รี่มิลค์', pink: '#e87eb0', purple: '#c79cf2', text: '#4a334e', bgTop: '#fff8fc', bgBottom: '#f8efff' },
+      { name: 'ครีมมินต์-ชมพู', pink: '#f29cb8', purple: '#9fd7c8', text: '#3d4a48', bgTop: '#fbfffd', bgBottom: '#fff5f9' }
+    ];
+
+    function getDefaultState() {
+      return {
+        _assetsV2Applied: true,
+        shopName: 'Norivelle',
+        slogan: 'ความน่ารักที่ส่งต่อจากใจ รีวิวจริงจากคุณลูกค้าคนพิเศษ',
+        mascotInviteText: 'คลิ๊กที่หนูเพื่อรีวิว',
+        mascotThankText: 'ขอบคุณสำหรับรีวิวมากๆค้าบ💖',
+        logoUrl: DEFAULT_LOGO_URL,
+        discCoverUrl: '',
+        mascotUrl: DEFAULT_MASCOT_URL,
+        ratingIconUrl: DEFAULT_RATING_ICON_URL,
+        pngLibrary: [
+          { id: 'png-def-logo', name: 'โลโก้ Norivelle', url: DEFAULT_LOGO_URL },
+          { id: 'png-def-mascot', name: 'มาสคอต Norivelle', url: DEFAULT_MASCOT_URL },
+          { id: 'png-def-star', name: 'ไอคอนดาว PNG', url: DEFAULT_RATING_ICON_URL }
+        ],
+        music: {
+          track: 'musicbox',
+          volume: 45
+        },
+        loadingScreen: {
+          enabled: true,
+          style: 'pastel-bar',
+          title: '',
+          message: 'กำลังเตรียมความน่ารักของร้านสักครู่นะคะ...',
+          imageSource: 'logo',
+          customImageUrl: ''
+        },
+        effects: {
+          ambientStyle: 'sparkles',
+          ambientDensity: 'light',
+          ambientPngUrl: '',
+          tapStyle: 'dreamy',
+          tapPngUrl: '',
+          ipadPhoneFrame: true
+        },
+        contacts: {
+          social: 'https://facebook.com/norivelle.demo',
+          line: 'https://line.me/R/ti/p/@norivelle.demo',
+          ig: 'https://instagram.com/norivelle.official'
+        },
+        theme: {
+          pink: '#f28cb8',
+          purple: '#b596f0',
+          text: '#4a3958',
+          bgTop: '#fffafd',
+          bgBottom: '#f6f0ff'
+        },
+        reviews: [
+          {
+            id: 'rev-1',
+            name: 'น้องมิ้นท์ (Demo)',
+            rating: 5,
+            message: 'แพ็กของน่ารักมากเลยค่ะ เปิดกล่องมาใจฟูสุดๆ แม่ค้าตอบไวและสุภาพมาก ประทับใจตั้งแต่ออเดอร์แรกเลย',
+            timeLabel: 'วันนี้',
+            avatarUrl: '',
+            hidden: false
+          },
+          {
+            id: 'rev-2',
+            name: 'คุณพลอยใส (Demo)',
+            rating: 5,
+            message: 'งานละเอียดตรงปกทุกจุด โทนสีละมุนเหมือนในรูปเป๊ะ แถมมีของแถมเล็กๆ น่ารักแนบมาด้วย ไว้จะกลับมาอุดหนุนอีกแน่นอนค่ะ',
+            timeLabel: 'เมื่อวาน',
+            avatarUrl: '',
+            hidden: false
+          },
+          {
+            id: 'rev-3',
+            name: 'คุณแพรว (Demo)',
+            rating: 5,
+            message: 'สวยมากงานไว',
+            timeLabel: '2 วันที่แล้ว',
+            avatarUrl: '',
+            hidden: false
+          },
+          {
+            id: 'rev-4',
+            name: 'น้องเฟิร์น (Demo)',
+            rating: 4,
+            message: 'น่ารักมากๆ ค่ะ สีพาสเทลถูกใจสุดๆ จัดส่งไวกว่าที่คิด ไว้จะแนะนำเพื่อนมาดูร้านนี้นะคะ',
+            timeLabel: '4 วันที่แล้ว',
+            avatarUrl: '',
+            hidden: false
+          },
+          {
+            id: 'rev-5',
+            name: 'คุณโมจิ (Demo)',
+            rating: 5,
+            message: 'สั่งรอบที่สามแล้วค่ะ ร้านนี้ใส่ใจรายละเอียดตลอด ไม่เคยผิดหวังเลย แพ็กเกจจิ้งน่ารักมาก',
+            timeLabel: '1 สัปดาห์ที่แล้ว',
+            avatarUrl: '',
+            hidden: false
+          },
+          {
+            id: 'rev-6',
+            name: 'น้องบีม (Demo)',
+            rating: 5,
+            message: 'แม่ค้าน่ารักมาก คอยอัปเดตงานตลอด ได้รับของแล้วชอบมากเลยค่ะ 💕',
+            timeLabel: '2 สัปดาห์ที่แล้ว',
+            avatarUrl: '',
+            hidden: false
+          }
+        ]
+      };
+    }
+
+    let appState = loadState();
+    let selectedReviewRating = 5;
+    let pendingReviewAvatar = '';
+    let pendingDeleteId = null;
+    let hasSubmittedReviewInSession = false;
+    let currentAdminTab = 'reviews';
+    let toastTimer = null;
+
+    // ตัวแปรระบบเพลงพื้นหลัง & หน้าโหลด
+    let isMusicPlaying = false;
+    let userManuallyPausedMusic = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+    let customAudioEl = null;
+    let customAudioObjectUrl = '';
+    let customAudioFileName = '';
+    let loadingHideTimer = null;
+
+    // ตัวแปรระบบลูกเล่นกำลังพิมพ์ข้อความรีวิวใหม่
+    let activeTypingReviewId = null;
+    let typingStartTimer = null;
+    let typingStepTimer = null;
+
+    /* ---------------------------------------------------------------------
+       โหลดและบันทึกข้อมูลชั่วคราวใน LocalStorage (เฉพาะโหมด Demo)
+       --------------------------------------------------------------------- */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const defaults = getDefaultState();
+        const merged = {
+          ...defaults,
+          ...parsed,
+          theme: { ...defaults.theme, ...(parsed.theme || {}) },
+          contacts: { ...defaults.contacts, ...(parsed.contacts || {}) },
+          music: { ...defaults.music, ...(parsed.music || {}) },
+          loadingScreen: { ...defaults.loadingScreen, ...(parsed.loadingScreen || {}) },
+          effects: { ...defaults.effects, ...(parsed.effects || {}) },
+          pngLibrary: Array.isArray(parsed.pngLibrary) && parsed.pngLibrary.length > 0 ? parsed.pngLibrary : defaults.pngLibrary,
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : defaults.reviews
+        };
+
+        if (!parsed._assetsV2Applied) {
+          if (!merged.mascotUrl) merged.mascotUrl = DEFAULT_MASCOT_URL;
+          if (!merged.ratingIconUrl) merged.ratingIconUrl = DEFAULT_RATING_ICON_URL;
+          merged._assetsV2Applied = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+        return merged;
+      } catch (err) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('พื้นที่จัดเก็บชั่วคราวเต็ม กรุณาลบรูปบางส่วนในคลัง');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       ฟังก์ชันช่วยเหลือด้านสี ข้อความ คลิปบอร์ด และบีบอัดรูปภาพ
+       --------------------------------------------------------------------- */
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str);
+    }
+
+    function parseHexRgb(hex) {
+      const clean = String(hex || '#f28cb8').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(function (c) { return c + c; }).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const num = parseInt(full, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function hexToRgba(hex, alpha) {
+      const c = parseHexRgb(hex);
+      return 'rgba(' + c.r + ', ' + c.g + ', ' + c.b + ', ' + alpha + ')';
+    }
+
+    function mixHexWithWhite(hex, ratio) {
+      const c = parseHexRgb(hex);
+      const r = Math.round(255 * (1 - ratio) + c.r * ratio);
+      const g = Math.round(255 * (1 - ratio) + c.g * ratio);
+      const b = Math.round(255 * (1 - ratio) + c.b * ratio);
+      return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+    }
+
+    function applyThemeVariables() {
+      const root = document.documentElement;
+      const t = appState.theme;
+      root.style.setProperty('--color-pink', t.pink);
+      root.style.setProperty('--color-pink-soft', hexToRgba(t.pink, 0.1));
+      root.style.setProperty('--color-pink-soft-ring', mixHexWithWhite(t.pink, 0.36));
+      root.style.setProperty('--color-pink-bubble-bg', mixHexWithWhite(t.pink, 0.08));
+      root.style.setProperty('--color-pink-border', hexToRgba(t.pink, 0.36));
+      root.style.setProperty('--color-purple', t.purple);
+      root.style.setProperty('--color-purple-soft', hexToRgba(t.purple, 0.1));
+      root.style.setProperty('--color-purple-soft-ring', mixHexWithWhite(t.purple, 0.38));
+      root.style.setProperty('--color-purple-bubble-bg', mixHexWithWhite(t.purple, 0.08));
+      root.style.setProperty('--color-purple-border', hexToRgba(t.purple, 0.36));
+      root.style.setProperty('--color-cd-ring', mixHexWithWhite(t.purple, 0.44));
+      root.style.setProperty('--color-cd-badge', mixHexWithWhite(t.purple, 0.18));
+      root.style.setProperty('--color-text', t.text);
+      root.style.setProperty('--color-bg-top', t.bgTop || '#fffafd');
+      root.style.setProperty('--color-bg-bottom', t.bgBottom || '#f6f0ff');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBox');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-12');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('opacity-0', 'translate-y-12');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('คัดลอก "' + text + '" แล้วค่ะ');
+      } catch (err) {
+        showToast('ข้อมูลติดต่อ: ' + text);
+      }
+    }
+
+    function readImageAsCompressedDataUrl(file, maxSize, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w >= h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/png');
+            callback(dataUrl);
+          } catch (err) {
+            callback(e.target.result);
+          }
+        };
+        img.onerror = function () {
+          callback(e.target.result);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ---------------------------------------------------------------------
+       ระบบเรนเดอร์ดาว PNG (ล็อคขนาดตามแต่ละตำแหน่ง พร้อม SVG สำรอง)
+       --------------------------------------------------------------------- */
+    function createFallbackStarSvg(sizeClass, isFilled, extraFilledClass) {
+      const fill = isFilled ? 'var(--color-pink)' : 'rgba(229, 216, 251, 0.55)';
+      const stroke = isFilled ? 'var(--color-purple)' : 'var(--color-purple-border)';
+      const animClass = (isFilled && extraFilledClass) ? (' ' + extraFilledClass) : '';
+      return (
+        '<svg class="' + sizeClass + animClass + ' shrink-0" viewBox="0 0 24 24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 2.8l2.82 5.72 6.31.92-4.56 4.45 1.08 6.28L12 17.2l-5.65 2.97 1.08-6.28-4.56-4.45 6.31-.92L12 2.8z"/>' +
+        '</svg>'
+      );
+    }
+
+    function handleRatingImgError(imgEl) {
+      const wrap = imgEl.parentElement;
+      if (!wrap) return;
+      const sizeClass = wrap.getAttribute('data-size') || 'w-7 h-7';
+      const filled = wrap.getAttribute('data-filled') === '1';
+      const extraClass = wrap.getAttribute('data-extra') || '';
+      wrap.outerHTML = createFallbackStarSvg(sizeClass, filled, extraClass);
+    }
+
+    function renderRatingIconsHTML(score, sizeClass, extraFilledClass) {
+      const rounded = Math.round(Number(score) || 0);
+      const iconUrl = appState.ratingIconUrl || '';
+      const extra = extraFilledClass || '';
+      let html = '';
+
+      for (let i = 1; i <= 5; i++) {
+        const isFilled = i <= rounded;
+        if (iconUrl) {
+          const opacityClass = isFilled ? 'opacity-100' : 'opacity-25 grayscale';
+          const animClass = (isFilled && extra) ? (' ' + extra) : '';
+          html +=
+            '<span class="inline-flex items-center justify-center shrink-0 ' + sizeClass + ' ' + opacityClass + animClass + '" data-size="' + escapeAttr(sizeClass) + '" data-filled="' + (isFilled ? '1' : '0') + '" data-extra="' + escapeAttr(extra) + '">' +
+              '<img src="' + escapeAttr(iconUrl) + '" alt="ดาวคะแนน" class="w-full h-full object-contain select-none pointer-events-none" onerror="handleRatingImgError(this)" />' +
+            '</span>';
+        } else {
+          html += createFallbackStarSvg(sizeClass, isFilled, extra);
+        }
+      }
+      return html;
+    }
+
+    /* ---------------------------------------------------------------------
+       จัดรูปแบบเวลารีวิวตามเวลาจริงของระบบ
+       --------------------------------------------------------------------- */
+    function formatReviewTime(review) {
+      if (!review || !review.createdAt) {
+        return (review && review.timeLabel) ? review.timeLabel : 'วันนี้';
+      }
+      const d = new Date(review.createdAt);
+      if (isNaN(d.getTime())) {
+        return review.timeLabel || 'วันนี้';
+      }
+      const now = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const timeStr = hh + ':' + mm;
+
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const startOfReviewDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const dayDiff = Math.round((startOfToday - startOfReviewDay) / 86400000);
+
+      if (dayDiff === 0) return timeStr + ' น.';
+      if (dayDiff === 1) return 'เมื่อวาน ' + timeStr;
+
+      const thaiMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      return d.getDate() + ' ' + thaiMonths[d.getMonth()] + ' ' + timeStr;
+    }
+
+    /* ---------------------------------------------------------------------
+       ฟังก์ชันจัดการภาพสำรอง ปุ่มไอคอนติดต่อ อวาตาร์ และระบบพิมพ์ข้อความรีวิว
+       --------------------------------------------------------------------- */
+    function handleLogoError() {
+      const img = document.getElementById('shopLogoImg');
+      const fb = document.getElementById('shopLogoFallback');
+      if (img) img.classList.add('hidden');
+      if (fb) {
+        const ch = Array.from((appState.shopName || 'N').trim())[0] || 'N';
+        fb.textContent = ch.toUpperCase();
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function handleVinylLogoError() {
+      const img = document.getElementById('vinylLogoImg');
+      const fb = document.getElementById('vinylLogoFallback');
+      if (img) img.classList.add('hidden');
+      if (fb) {
+        const ch = Array.from((appState.shopName || 'N').trim())[0] || 'N';
+        fb.textContent = ch.toUpperCase();
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function handleMascotError() {
+      const img = document.getElementById('mascotCustomImg');
+      const fb = document.getElementById('mascotFallbackCard');
+      if (img) img.classList.add('hidden');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function handleContactClick(channel) {
+      const val = ((appState.contacts && appState.contacts[channel]) || '').trim();
+      if (!val) return;
+      if (/^https?:\/\//i.test(val)) {
+        window.open(val, '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(val);
+      }
+    }
+
+    function renderContactIconsBar() {
+      const bar = document.getElementById('contactIconsBar');
+      if (!bar) return;
+      const contacts = appState.contacts || {};
+      const items = [
+        {
+          key: 'social',
+          label: 'Facebook',
+          value: (contacts.social || '').trim(),
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>'
+        },
+        {
+          key: 'line',
+          label: 'LINE',
+          value: (contacts.line || '').trim(),
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="#06C755" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>'
+        },
+        {
+          key: 'ig',
+          label: 'Instagram',
+          value: (contacts.ig || '').trim(),
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="#E1306C" stroke="none"/></svg>'
+        }
+      ].filter(function (item) { return Boolean(item.value); });
+
+      if (items.length === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      bar.innerHTML = items.map(function (item) {
+        return (
+          '<button type="button" onclick="handleContactClick(\'' + item.key + '\')" aria-label="' + escapeAttr(item.label) + '" title="' + escapeAttr(item.label + ': ' + item.value) + '" class="contact-icon-btn cursor-pointer">' +
+            item.svg +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function renderAvatarHTML(review, isRight) {
+      const borderColor = isRight ? 'var(--color-purple-border)' : 'var(--color-pink-border)';
+      const bgColor = isRight ? 'var(--color-purple-bubble-bg)' : 'var(--color-pink-bubble-bg)';
+      const textColor = isRight ? 'var(--color-purple)' : 'var(--color-pink)';
+
+      if (review && review.avatarUrl) {
+        return (
+          '<div class="review-avatar-box w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0 overflow-hidden border-2 bg-white shadow-sm" style="border-color: ' + borderColor + ';">' +
+            '<img src="' + escapeAttr(review.avatarUrl) + '" alt="' + escapeAttr(review.name || 'ผู้รีวิว') + '" class="w-full h-full object-cover" />' +
+          '</div>'
+        );
+      }
+
+      const initial = Array.from(((review && review.name) || '✿').trim())[0] || '✿';
+      return (
+        '<div class="review-avatar-box w-11 h-11 sm:w-12 sm:h-12 rounded-full shrink-0 border-2 flex items-center justify-center font-display font-bold text-sm sm:text-base shadow-sm select-none" ' +
+          'style="border-color: ' + borderColor + '; background: ' + bgColor + '; color: ' + textColor + ';">' +
+          escapeHTML(initial) +
+        '</div>'
+      );
+    }
+
+    function splitGraphemes(text) {
+      const str = String(text || '');
+      try {
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          const segmenter = new Intl.Segmenter('th', { granularity: 'grapheme' });
+          return Array.from(segmenter.segment(str), function (s) { return s.segment; });
+        }
+      } catch (err) {}
+      return Array.from(str);
+    }
+
+    function clearTypingAnimation() {
+      if (typingStartTimer) {
+        clearTimeout(typingStartTimer);
+        typingStartTimer = null;
+      }
+      if (typingStepTimer) {
+        clearTimeout(typingStepTimer);
+        typingStepTimer = null;
+      }
+      activeTypingReviewId = null;
+    }
+
+    function startReviewTypingEffect(reviewId, fullMessage) {
+      if (typingStartTimer) clearTimeout(typingStartTimer);
+      if (typingStepTimer) clearTimeout(typingStepTimer);
+      activeTypingReviewId = reviewId;
+
+      const units = splitGraphemes(fullMessage);
+      typingStartTimer = setTimeout(function () {
+        let idx = 0;
+        let currentText = '';
+
+        function step() {
+          const msgEl = document.getElementById('reviewMsg-' + reviewId);
+          if (!msgEl || activeTypingReviewId !== reviewId) {
+            clearTypingAnimation();
+            return;
+          }
+
+          if (idx < units.length) {
+            currentText += units[idx];
+            idx += 1;
+            msgEl.innerHTML = escapeHTML(currentText) + '<span class="typing-cursor" aria-hidden="true"></span>';
+            typingStepTimer = setTimeout(step, 34);
+          } else {
+            msgEl.textContent = fullMessage;
+            activeTypingReviewId = null;
+            typingStepTimer = null;
+          }
+        }
+
+        step();
+      }, 650);
+    }
+
+    /* ---------------------------------------------------------------------
+       เรนเดอร์รายการรีวิว (สลับขวา-ซ้าย, กล่องชิ้นเดียวไร้รอยต่อ, ขนาดพอดีคำ)
+       --------------------------------------------------------------------- */
+    function renderReviewsFeed() {
+      const feed = document.getElementById('reviewsFeed');
+      if (!feed) return;
+
+      const visibleReviews = (appState.reviews || []).filter(function (r) { return !r.hidden && !r.pendingApproval; });
+      const countEl = document.getElementById('totalReviewsCount');
+      const avgBadge = document.getElementById('averageScoreBadge');
+      const overallIcons = document.getElementById('overallRatingIcons');
+
+      const totalCount = visibleReviews.length;
+      const avgScore = totalCount > 0
+        ? visibleReviews.reduce(function (sum, r) { return sum + (Number(r.rating) || 5); }, 0) / totalCount
+        : 5;
+
+      if (countEl) countEl.textContent = String(totalCount);
+      if (avgBadge) avgBadge.textContent = avgScore.toFixed(1) + ' / 5';
+      if (overallIcons) overallIcons.innerHTML = renderRatingIconsHTML(avgScore, 'w-10 h-10 sm:w-12 sm:h-12');
+
+      if (visibleReviews.length === 0) {
+        feed.innerHTML =
+          '<div class="pastel-card rounded-3xl p-8 text-center">' +
+            '<p class="font-display font-semibold text-base mb-1">ยังไม่มีรีวิวที่แสดงอยู่</p>' +
+            '<p class="text-xs" style="color: var(--color-text-muted);">แตะที่มาสคอตด้านบนเพื่อเป็นคนแรกที่ส่งรีวิวให้ร้านได้เลยค่ะ</p>' +
+          '</div>';
+        return;
+      }
+
+      feed.innerHTML = visibleReviews.map(function (review, idx) {
+        const isRight = idx % 2 === 0; // แถวแรกอยู่ขวา แถวสองอยู่ซ้าย ตามแบบร่าง
+        const bubbleToneClass = isRight ? 'review-bubble-purple' : 'review-bubble-pink';
+        const fillVar = isRight ? 'var(--color-purple-bubble-bg)' : 'var(--color-pink-bubble-bg)';
+        const strokeVar = isRight ? 'var(--color-purple-border)' : 'var(--color-pink-border)';
+        const starsHtml = '<div class="inline-flex items-center gap-0.5 shrink-0">' + renderRatingIconsHTML(review.rating, 'review-card-star w-5 h-5 sm:w-7 sm:h-7', 'review-star-wiggle') + '</div>';
+        const displayTime = formatReviewTime(review);
+        const nameTimeHtml =
+          '<div class="inline-flex items-baseline gap-1 min-w-0">' +
+            '<span class="review-author-name font-display font-bold text-[13px] sm:text-base truncate" style="color: var(--color-text);">' + escapeHTML(review.name) + '</span>' +
+            '<span class="review-time-label text-[10px] sm:text-[11px] shrink-0 whitespace-nowrap" style="color: var(--color-text-muted);">' + escapeHTML(displayTime) + '</span>' +
+          '</div>';
+
+        const tailSvg = isRight
+          ? '<svg class="review-tail-svg review-tail-right" viewBox="0 0 14 16" fill="none" aria-hidden="true">' +
+              '<path d="M0 1 L2.5 1 C4.6 5.4 8.2 9.4 12.6 11.4 C8.2 12.9 4.5 13.7 0 14.5 Z" fill="' + fillVar + '"/>' +
+              '<path d="M2.2 1.8 C4.5 5.9 8.1 9.5 12.6 11.4 C8.1 12.8 4.4 13.5 1.8 14" stroke="' + strokeVar + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>'
+          : '<svg class="review-tail-svg review-tail-left" viewBox="0 0 14 16" fill="none" aria-hidden="true">' +
+              '<path d="M14 1 L11.5 1 C9.4 5.4 5.8 9.4 1.4 11.4 C5.8 12.9 9.5 13.7 14 14.5 Z" fill="' + fillVar + '"/>' +
+              '<path d="M11.8 1.8 C9.5 5.9 5.9 9.5 1.4 11.4 C5.9 12.8 9.6 13.5 12.2 14" stroke="' + strokeVar + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>';
+
+        const isTypingNow = review.id === activeTypingReviewId;
+        const messageBodyHtml = isTypingNow
+          ? '<span class="typing-dots-wrap" aria-label="กำลังพิมพ์ข้อความรีวิว">' +
+              '<span class="typing-dot"></span>' +
+              '<span class="typing-dot"></span>' +
+              '<span class="typing-dot"></span>' +
+            '</span>'
+          : escapeHTML(review.message);
+
+        const bubbleHtml =
+          '<div class="review-bubble-shell ' + bubbleToneClass + ' px-3.5 py-2.5 sm:px-5 sm:py-3">' +
+            '<p id="reviewMsg-' + escapeAttr(review.id) + '" class="review-bubble-text text-[13.5px] sm:text-[15px] leading-relaxed whitespace-pre-line break-words text-left" style="color: var(--color-text);">' +
+              messageBodyHtml +
+            '</p>' +
+            tailSvg +
+          '</div>';
+
+        if (isRight) {
+          return (
+            '<article class="review-article-right flex justify-end items-end gap-2.5 sm:gap-3.5 pl-2 sm:pl-14">' +
+              '<div class="review-content-col inline-flex flex-col items-end w-fit max-w-[calc(100%-50px)] sm:max-w-[calc(100%-58px)] min-w-0">' +
+                '<div class="review-meta-row w-full flex items-center justify-between flex-nowrap gap-x-2.5 mb-1.5 px-1">' +
+                  starsHtml +
+                  nameTimeHtml +
+                '</div>' +
+                bubbleHtml +
+              '</div>' +
+              renderAvatarHTML(review, true) +
+            '</article>'
+          );
+        }
+
+        return (
+          '<article class="review-article-left flex justify-start items-end gap-2.5 sm:gap-3.5 pr-2 sm:pr-14">' +
+            renderAvatarHTML(review, false) +
+            '<div class="review-content-col inline-flex flex-col items-start w-fit max-w-[calc(100%-50px)] sm:max-w-[calc(100%-58px)] min-w-0">' +
+              '<div class="review-meta-row w-full flex items-center justify-between flex-nowrap gap-x-2.5 mb-1.5 px-1">' +
+                nameTimeHtml +
+                starsHtml +
+              '</div>' +
+              bubbleHtml +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------------------
+       เรนเดอร์หน้าเว็บทั้งหมด (Header + Hero + Reviews + Effects)
+       --------------------------------------------------------------------- */
+    function renderApp() {
+      applyThemeVariables();
+
+      // กรอบมือถือบน iPad / จอใหญ่ (มือถือเต็มจอปกติเสมอผ่าน CSS)
+      document.body.classList.toggle('phone-frame-enabled', appState.effects.ipadPhoneFrame !== false);
+
+      // ชื่อร้าน สโลแกน ช่องทางติดต่อ และส่วนท้ายเว็บ
+      const shopName = appState.shopName || 'Norivelle';
+      const slogan = appState.slogan || '';
+      const nameEl = document.getElementById('shopNameDisplay');
+      const sloganEl = document.getElementById('shopSloganDisplay');
+      const footerEl = document.getElementById('footerBrandText');
+      if (nameEl) nameEl.textContent = shopName;
+      if (sloganEl) sloganEl.textContent = slogan;
+      if (footerEl) footerEl.textContent = shopName + ' • Review Showcase (Demo)';
+      document.title = shopName + ' — รีวิวจากลูกค้า';
+      renderContactIconsBar();
+
+      // โลโก้ร้าน และภาพปกในแผ่นเสียง
+      const logoImg = document.getElementById('shopLogoImg');
+      const logoFallback = document.getElementById('shopLogoFallback');
+      const vinylImg = document.getElementById('vinylLogoImg');
+      const vinylFallback = document.getElementById('vinylLogoFallback');
+      const discSrc = appState.discCoverUrl || appState.logoUrl;
+
+      if (appState.logoUrl && logoImg && logoFallback) {
+        logoImg.src = appState.logoUrl;
+        logoImg.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+      } else {
+        handleLogoError();
+      }
+
+      if (discSrc && vinylImg && vinylFallback) {
+        vinylImg.src = discSrc;
+        vinylImg.classList.remove('hidden');
+        vinylFallback.classList.add('hidden');
+      } else {
+        handleVinylLogoError();
+      }
+
+      // ภาพมาสคอต และข้อความเชิญชวน/ขอบคุณ
+      const mascotImg = document.getElementById('mascotCustomImg');
+      const mascotFb = document.getElementById('mascotFallbackCard');
+      const mascotSpeech = document.getElementById('mascotSpeechText');
+      if (appState.mascotUrl && mascotImg && mascotFb) {
+        mascotImg.src = appState.mascotUrl;
+        mascotImg.classList.remove('hidden');
+        mascotFb.classList.add('hidden');
+      } else {
+        handleMascotError();
+      }
+      if (mascotSpeech) {
+        const inviteMsg = (appState.mascotInviteText || '').trim() || 'คลิ๊กที่หนูเพื่อรีวิว';
+        const thankMsg = (appState.mascotThankText || '').trim() || 'ขอบคุณสำหรับรีวิวมากๆค้าบ💖';
+        mascotSpeech.textContent = hasSubmittedReviewInSession ? thankMsg : inviteMsg;
+      }
+
+      // สถานะแผ่นเสียง เอฟเฟคพื้นหลัง และรายการรีวิว
+      syncMusicUiState();
+      renderAmbientEffects();
+      renderReviewsFeed();
+      updateAdminPendingBadge();
+    }
+
+    /* ---------------------------------------------------------------------
+       หน้าต่างเขียนรีวิวสำหรับลูกค้า
+       --------------------------------------------------------------------- */
+    function openReviewModal() {
+      selectedReviewRating = 5;
+      pendingReviewAvatar = '';
+      const form = document.getElementById('reviewForm');
+      if (form) form.reset();
+      updateReviewCharCount();
+      clearReviewAvatar();
+      renderReviewStarPicker();
+      document.getElementById('reviewModal').classList.remove('hidden');
+    }
+
+    function updateReviewCharCount() {
+      const msgInput = document.getElementById('reviewMessageInput');
+      const countEl = document.getElementById('reviewCharCount');
+      if (msgInput && countEl) {
+        countEl.textContent = (msgInput.value || '').length + ' / 320';
+      }
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    function setReviewRating(star) {
+      selectedReviewRating = star;
+      renderReviewStarPicker();
+    }
+
+    function renderReviewStarPicker() {
+      const container = document.getElementById('reviewStarPicker');
+      const label = document.getElementById('reviewStarLabel');
+      if (!container) return;
+
+      const labels = {
+        1: '1 ดาว — อยากให้ปรับปรุงเพิ่มเติม',
+        2: '2 ดาว — พอใช้ได้ค่ะ',
+        3: '3 ดาว — น่ารักดีค่ะ',
+        4: '4 ดาว — ชอบมากเลยค่ะ',
+        5: '5 ดาว — ประทับใจมากที่สุด!'
+      };
+      if (label) label.textContent = labels[selectedReviewRating] || labels[5];
+
+      const iconUrl = appState.ratingIconUrl || '';
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        const active = i <= selectedReviewRating;
+        const inner = iconUrl
+          ? '<span class="inline-flex items-center justify-center w-10 h-10 ' + (active ? 'opacity-100 scale-105' : 'opacity-30 grayscale') + ' transition" data-size="w-10 h-10" data-filled="' + (active ? '1' : '0') + '">' +
+              '<img src="' + escapeAttr(iconUrl) + '" alt="' + i + ' ดาว" class="w-full h-full object-contain pointer-events-none" onerror="handleRatingImgError(this)" />' +
+            '</span>'
+          : createFallbackStarSvg('w-10 h-10', active);
+
+        html +=
+          '<button type="button" onclick="setReviewRating(' + i + ')" aria-label="ให้คะแนน ' + i + ' ดาว" class="p-1 rounded-full hover:scale-110 active:scale-95 transition cursor-pointer">' +
+            inner +
+          '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function handleReviewAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readImageAsCompressedDataUrl(file, 160, function (dataUrl) {
+        pendingReviewAvatar = dataUrl;
+        const preview = document.getElementById('reviewAvatarPreview');
+        const clearBtn = document.getElementById('clearReviewAvatarBtn');
+        if (preview) preview.innerHTML = '<img src="' + escapeAttr(dataUrl) + '" alt="รูปโปรไฟล์" class="w-full h-full object-cover" />';
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      });
+    }
+
+    function clearReviewAvatar() {
+      pendingReviewAvatar = '';
+      const preview = document.getElementById('reviewAvatarPreview');
+      const clearBtn = document.getElementById('clearReviewAvatarBtn');
+      const fileInput = document.getElementById('reviewAvatarFile');
+      if (preview) preview.innerHTML = '✿';
+      if (clearBtn) clearBtn.classList.add('hidden');
+      if (fileInput) fileInput.value = '';
+    }
+
+    function submitReviewForm(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('reviewerNameInput');
+      const msgInput = document.getElementById('reviewMessageInput');
+      const name = (nameInput.value || '').trim();
+      const message = (msgInput.value || '').trim();
+
+      if (!name || !message) {
+        showToast('กรุณากรอกชื่อและข้อความรีวิวก่อนนะคะ');
+        return;
+      }
+
+      const nowMs = Date.now();
+      const needsApproval = selectedReviewRating < 4;
+      const newReview = {
+        id: 'rev-' + nowMs,
+        name: name,
+        rating: selectedReviewRating,
+        message: message,
+        createdAt: nowMs,
+        timeLabel: '',
+        avatarUrl: pendingReviewAvatar,
+        hidden: false,
+        pendingApproval: needsApproval
+      };
+
+      appState.reviews.unshift(newReview);
+      hasSubmittedReviewInSession = true;
+      if (!needsApproval) {
+        activeTypingReviewId = newReview.id;
+      }
+      saveState();
+      closeModal('reviewModal');
+      renderApp();
+
+      if (!needsApproval) {
+        startReviewTypingEffect(newReview.id, newReview.message);
+      }
+
+      const speechBubble = document.getElementById('mascotSpeechBubble');
+      if (speechBubble) {
+        speechBubble.classList.remove('animate-bubble-pop');
+        void speechBubble.offsetWidth;
+        speechBubble.classList.add('animate-bubble-pop');
+      }
+
+      if (needsApproval) {
+        showToast('ส่งรีวิวแล้วค่ะ รอแอดมินตรวจสอบก่อนแสดงบนหน้าเว็บนะคะ');
+      } else {
+        const thankMsg = (appState.mascotThankText || '').trim() || 'ขอบคุณสำหรับรีวิวมากๆค้าบ💖';
+        showToast(thankMsg);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       แผงจัดการหลังบ้าน (Admin Demo)
+       --------------------------------------------------------------------- */
+    function openAdminModal() {
+      syncAdminInputs();
+      switchAdminTab(currentAdminTab || 'reviews');
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tabName) {
+      currentAdminTab = tabName;
+      const tabs = [
+        { key: 'reviews', btnId: 'adminTabBtnReviews', panelId: 'adminTabReviews' },
+        { key: 'brand', btnId: 'adminTabBtnBrand', panelId: 'adminTabBrand' },
+        { key: 'effects', btnId: 'adminTabBtnEffects', panelId: 'adminTabEffects' },
+        { key: 'theme', btnId: 'adminTabBtnTheme', panelId: 'adminTabTheme' }
+      ];
+
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(t.btnId);
+        const panel = document.getElementById(t.panelId);
+        const isActive = t.key === tabName;
+        if (panel) panel.classList.toggle('hidden', !isActive);
+        if (btn) {
+          if (isActive) {
+            btn.style.background = 'linear-gradient(135deg, var(--color-pink), var(--color-purple))';
+            btn.style.color = '#ffffff';
+            btn.style.border = '1px solid transparent';
+          } else {
+            btn.style.background = '#ffffff';
+            btn.style.color = 'var(--color-text)';
+            btn.style.border = '1px solid var(--color-purple-border)';
+          }
+        }
+      });
+
+      if (tabName === 'reviews') renderAdminReviewsList();
+      if (tabName === 'brand') renderPngLibraryGrid();
+      if (tabName === 'effects') syncMusicUiState();
+      if (tabName === 'theme') renderThemePresets();
+    }
+    function updateAdminPendingBadge() {
+      const badge = document.getElementById('adminPendingBadge');
+      if (!badge) return;
+      const pendingCount = (appState.reviews || []).filter(function (r) { return Boolean(r.pendingApproval); }).length;
+      if (pendingCount > 0) {
+        badge.textContent = String(pendingCount);
+        badge.classList.remove('hidden');
+      } else {
+        badge.textContent = '0';
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderAdminReviewsList() {
+      const list = document.getElementById('adminReviewsList');
+      if (!list) return;
+
+      updateAdminPendingBadge();
+
+      if (!appState.reviews || appState.reviews.length === 0) {
+        list.innerHTML = '<div class="p-6 text-center text-xs rounded-2xl bg-white/75 border" style="border-color: var(--color-purple-border); color: var(--color-text-muted);">ยังไม่มีรายการรีวิว</div>';
+        return;
+      }
+
+      // จัดเรียงให้รีวิวที่รออนุมัติ (< 4 ดาว) แสดงอยู่ด้านบนสุดเพื่อให้แอดมินจัดการง่าย
+      const orderedReviews = appState.reviews.slice().sort(function (a, b) {
+        return (b.pendingApproval ? 1 : 0) - (a.pendingApproval ? 1 : 0);
+      });
+
+      list.innerHTML = orderedReviews.map(function (r) {
+        const safeId = escapeAttr(r.id);
+        const isPending = Boolean(r.pendingApproval);
+        const cardStyle = isPending
+          ? 'border-color: #fbbf24; background: #fffbeb;'
+          : 'border-color: var(--color-purple-border);';
+        const statusBadges = isPending
+          ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">รออนุมัติ (&lt; 4 ดาว)</span>'
+          : (r.hidden ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">ซ่อนอยู่</span>' : '');
+        const primaryActionBtn = isPending
+          ? '<button type="button" onclick="approveReview(\'' + safeId + '\')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 cursor-pointer">อนุมัติ</button>'
+          : '<button type="button" onclick="toggleReviewVisibility(\'' + safeId + '\')" class="px-3 py-1.5 rounded-xl text-xs border bg-white hover:bg-purple-50 cursor-pointer" style="border-color: var(--color-purple-border);">' +
+              (r.hidden ? 'แสดง' : 'ซ่อน') +
+            '</button>';
+
+        return (
+          '<div class="p-3.5 rounded-2xl bg-white/85 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (!isPending && r.hidden ? 'opacity-60' : '') + '" style="' + cardStyle + '">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<span class="font-display font-bold text-sm">' + escapeHTML(r.name) + '</span>' +
+                '<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 border" style="border-color: var(--color-pink-border);">' + Number(r.rating) + ' ★</span>' +
+                statusBadges +
+              '</div>' +
+              '<p class="text-xs mt-1 line-clamp-2" style="color: var(--color-text-muted);">' + escapeHTML(r.message) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              primaryActionBtn +
+              '<button type="button" onclick="requestDeleteReview(\'' + safeId + '\')" class="px-3 py-1.5 rounded-xl text-xs border bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer" style="border-color: var(--color-pink-border);">' +
+                'ลบ' +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function approveReview(id) {
+      const target = appState.reviews.find(function (r) { return r.id === id; });
+      if (!target) return;
+      target.pendingApproval = false;
+      target.hidden = false;
+      saveState();
+      renderApp();
+      renderAdminReviewsList();
+      showToast('อนุมัติและแสดงรีวิวบนหน้าเว็บแล้ว');
+    }
+
+    function toggleReviewVisibility(id) {
+      const target = appState.reviews.find(function (r) { return r.id === id; });
+      if (!target) return;
+      target.hidden = !target.hidden;
+      saveState();
+      renderApp();
+      renderAdminReviewsList();
+      showToast(target.hidden ? 'ซ่อนรีวิวแล้ว' : 'แสดงรีวิวบนหน้าเว็บแล้ว');
+    }
+
+    function requestDeleteReview(id) {
+      pendingDeleteId = id;
+      document.getElementById('confirmDeleteModal').classList.remove('hidden');
+    }
+
+    function confirmDeleteReview() {
+      if (pendingDeleteId) {
+        if (activeTypingReviewId === pendingDeleteId) clearTypingAnimation();
+        appState.reviews = appState.reviews.filter(function (r) { return r.id !== pendingDeleteId; });
+        pendingDeleteId = null;
+        saveState();
+        renderApp();
+        renderAdminReviewsList();
+        showToast('ลบรีวิวเรียบร้อยแล้ว');
+      }
+      closeModal('confirmDeleteModal');
+    }
+
+    function requestResetDemo() {
+      document.getElementById('confirmResetModal').classList.remove('hidden');
+    }
+
+    function confirmResetDemo() {
+      clearTypingAnimation();
+      stopMusicEngine();
+      appState = getDefaultState();
+      hasSubmittedReviewInSession = false;
+      saveState();
+      syncAdminInputs();
+      renderApp();
+      renderAdminReviewsList();
+      renderThemePresets();
+      closeModal('confirmResetModal');
+      showToast('คืนค่าข้อมูล Demo เริ่มต้นทั้งหมดแล้ว');
+    }
+
+    function updateBrandInfo() {
+      appState.shopName = document.getElementById('adminShopName').value.trim() || 'Norivelle';
+      appState.slogan = document.getElementById('adminShopSlogan').value.trim();
+      appState.mascotInviteText = document.getElementById('adminMascotInviteText').value.trim() || 'คลิ๊กที่หนูเพื่อรีวิว';
+      appState.mascotThankText = document.getElementById('adminMascotThankText').value.trim() || 'ขอบคุณสำหรับรีวิวมากๆค้าบ💖';
+      appState.contacts.social = document.getElementById('adminContactSocial').value.trim();
+      appState.contacts.line = document.getElementById('adminContactLine').value.trim();
+      appState.contacts.ig = document.getElementById('adminContactIg').value.trim();
+      saveState();
+      renderApp();
+    }
+
+    function updateImageAssetUrl(field, value) {
+      appState[field] = (value || '').trim();
+      saveState();
+      renderApp();
+      showToast('อัปเดตรูปภาพแล้ว');
+    }
+
+    function resetAssetToDefault(field) {
+      const defaults = {
+        logoUrl: DEFAULT_LOGO_URL,
+        discCoverUrl: '',
+        mascotUrl: DEFAULT_MASCOT_URL,
+        ratingIconUrl: DEFAULT_RATING_ICON_URL
+      };
+      appState[field] = defaults[field] || '';
+      saveState();
+      syncAdminInputs();
+      renderApp();
+      showToast('คืนค่ารูปภาพเริ่มต้นแล้ว');
+    }
+
+    function handleAdminImageUpload(event, field) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const maxSize = field === 'ratingIconUrl' ? 128 : 360;
+      readImageAsCompressedDataUrl(file, maxSize, function (dataUrl) {
+        appState[field] = dataUrl;
+        saveState();
+        syncAdminInputs();
+        renderApp();
+        showToast('อัปโหลดรูป PNG เรียบร้อย (Demo)');
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       คลังรูป PNG ส่วนตัว (อัปโหลดหลายรูปและเลือกนำไปตกแต่งได้)
+       --------------------------------------------------------------------- */
+    function handlePngLibraryUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      files.forEach(function (file, idx) {
+        readImageAsCompressedDataUrl(file, 360, function (dataUrl) {
+          const cleanName = (file.name || 'รูป PNG').replace(/\.[^/.]+$/, '').slice(0, 28);
+          appState.pngLibrary.unshift({
+            id: 'png-' + Date.now() + '-' + idx + '-' + Math.floor(Math.random() * 1000),
+            name: cleanName || 'รูป PNG',
+            url: dataUrl
+          });
+          saveState();
+          renderPngLibraryGrid();
+          showToast('เพิ่ม "' + (cleanName || 'รูป PNG') + '" เข้าคลังแล้ว');
+        });
+      });
+      event.target.value = '';
+    }
+
+    function renderPngLibraryGrid() {
+      const grid = document.getElementById('pngLibraryGrid');
+      if (!grid) return;
+      const items = appState.pngLibrary || [];
+
+      if (items.length === 0) {
+        grid.innerHTML =
+          '<div class="col-span-full text-center py-5 text-xs rounded-2xl bg-pink-50/40 border border-dashed" style="border-color: var(--color-pink-border); color: var(--color-text-muted);">' +
+            'ยังไม่มีรูปในคลัง กดปุ่ม "+ เพิ่มรูป PNG เข้าคลัง" ด้านบนได้เลยค่ะ' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(function (item) {
+        const safeId = escapeAttr(item.id);
+        return (
+          '<div class="p-2.5 rounded-2xl bg-white border flex flex-col gap-2" style="border-color: var(--color-purple-border);">' +
+            '<div class="relative w-full h-20 rounded-xl bg-pink-50/40 flex items-center justify-center overflow-hidden p-1.5">' +
+              '<img src="' + escapeAttr(item.url) + '" alt="' + escapeAttr(item.name) + '" class="max-w-full max-h-full object-contain" />' +
+              '<button type="button" onclick="deletePngFromLibrary(\'' + safeId + '\')" title="ลบออกจากคลัง" ' +
+                'class="absolute top-1 right-1 w-6 h-6 rounded-full bg-white/90 text-rose-500 text-xs font-bold shadow-sm hover:bg-rose-50 cursor-pointer">×</button>' +
+            '</div>' +
+            '<p class="text-[11px] font-medium truncate text-center" style="color: var(--color-text);">' + escapeHTML(item.name) + '</p>' +
+            '<div class="grid grid-cols-2 gap-1">' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'logoUrl\')" class="text-[10px] py-1 rounded-lg bg-pink-50 hover:bg-pink-100 font-medium cursor-pointer">โลโก้</button>' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'discCoverUrl\')" class="text-[10px] py-1 rounded-lg bg-purple-50 hover:bg-purple-100 font-medium cursor-pointer">แผ่นเสียง</button>' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'mascotUrl\')" class="text-[10px] py-1 rounded-lg bg-pink-50 hover:bg-pink-100 font-medium cursor-pointer">มาสคอต</button>' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'ratingIconUrl\')" class="text-[10px] py-1 rounded-lg bg-purple-50 hover:bg-purple-100 font-medium cursor-pointer">ดาว</button>' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'loading\')" class="text-[10px] py-1 rounded-lg bg-pink-50 hover:bg-pink-100 font-medium cursor-pointer">หน้าโหลด</button>' +
+              '<button type="button" onclick="applyLibraryPng(\'' + safeId + '\', \'effect\')" class="text-[10px] py-1 rounded-lg bg-purple-50 hover:bg-purple-100 font-medium cursor-pointer">เอฟเฟค</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function applyLibraryPng(pngId, target) {
+      const item = (appState.pngLibrary || []).find(function (p) { return p.id === pngId; });
+      if (!item) return;
+
+      if (target === 'loading') {
+        appState.loadingScreen.customImageUrl = item.url;
+        appState.loadingScreen.imageSource = 'custom';
+        saveState();
+        syncAdminInputs();
+        showToast('ตั้งรูปหน้าโหลดเป็น "' + item.name + '" แล้ว');
+        return;
+      }
+
+      if (target === 'effect') {
+        appState.effects.ambientPngUrl = item.url;
+        appState.effects.tapPngUrl = item.url;
+        appState.effects.ambientStyle = 'png';
+        appState.effects.tapStyle = 'png';
+        saveState();
+        syncAdminInputs();
+        renderApp();
+        showToast('ตั้งรูปเอฟเฟคและแตะหน้าจอเป็น "' + item.name + '" แล้ว');
+        return;
+      }
+
+      appState[target] = item.url;
+      saveState();
+      syncAdminInputs();
+      renderApp();
+      const targetLabels = {
+        logoUrl: 'โลโก้ร้าน',
+        discCoverUrl: 'ภาพในแผ่นเสียง',
+        mascotUrl: 'มาสคอต',
+        ratingIconUrl: 'ระดับดาว'
+      };
+      showToast('เปลี่ยน' + (targetLabels[target] || 'รูปภาพ') + 'แล้ว');
+    }
+
+    function deletePngFromLibrary(pngId) {
+      appState.pngLibrary = (appState.pngLibrary || []).filter(function (p) { return p.id !== pngId; });
+      saveState();
+      renderPngLibraryGrid();
+      showToast('ลบรูปออกจากคลังแล้ว');
+    }
+
+    /* ---------------------------------------------------------------------
+       หน้าดาวน์โหลดเข้าเว็บ (Loading Screen — เลือกรูปแบบและข้อความได้จากหลังบ้าน)
+       --------------------------------------------------------------------- */
+    function resolveLoadingImage() {
+      const srcType = (appState.loadingScreen && appState.loadingScreen.imageSource) || 'logo';
+      if (srcType === 'mascot' && appState.mascotUrl) return appState.mascotUrl;
+      if (srcType === 'custom' && appState.loadingScreen.customImageUrl) return appState.loadingScreen.customImageUrl;
+      return appState.logoUrl || DEFAULT_LOGO_URL;
+    }
+
+    function renderLoadingOverlayContent() {
+      const inner = document.getElementById('loadingOverlayInner');
+      if (!inner) return;
+
+      const style = (appState.loadingScreen && appState.loadingScreen.style) || 'pastel-bar';
+      const imgSrc = escapeAttr(resolveLoadingImage());
+      const titleText = escapeHTML(((appState.loadingScreen && appState.loadingScreen.title) || '').trim() || appState.shopName || 'Norivelle');
+      const msgText = escapeHTML(((appState.loadingScreen && appState.loadingScreen.message) || '').trim() || 'กำลังเตรียมความน่ารักของร้านสักครู่นะคะ...');
+
+      if (style === 'bouncy-dots') {
+        inner.innerHTML =
+          '<div class="w-24 h-24 rounded-full p-1.5 mb-4 shadow-md loading-icon-bounce flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-pink-soft-ring), #ffffff, var(--color-purple-soft-ring));">' +
+            '<div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center p-1">' +
+              '<img src="' + imgSrc + '" alt="' + titleText + '" class="w-full h-full object-contain rounded-full" />' +
+            '</div>' +
+          '</div>' +
+          '<p class="shop-name-cute font-bold text-2xl mb-1">' + titleText + '</p>' +
+          '<p class="text-xs sm:text-sm mb-5" style="color: var(--color-text-muted);">' + msgText + '</p>' +
+          '<div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/90 border shadow-sm" style="border-color: var(--color-pink-border);">' +
+            '<span class="loading-dot-jump w-2.5 h-2.5 rounded-full" style="background: var(--color-pink);"></span>' +
+            '<span class="loading-dot-jump w-2.5 h-2.5 rounded-full" style="background: var(--color-purple);"></span>' +
+            '<span class="loading-dot-jump w-2.5 h-2.5 rounded-full" style="background: var(--color-pink);"></span>' +
+          '</div>';
+        return;
+      }
+
+      if (style === 'vinyl-spin') {
+        inner.innerHTML =
+          '<div class="relative mb-5 flex items-center justify-center">' +
+            '<span class="music-note music-note-1" style="display:block; top:-4px; right:-8px; font-size:16px;">♪</span>' +
+            '<span class="music-note music-note-2" style="display:block; top:6px; left:-10px; font-size:14px;">♫</span>' +
+            '<div class="cd-disc-outer w-28 h-28 flex items-center justify-center">' +
+              '<span class="cd-disc-ring" style="animation-play-state: running; animation-duration: 5s;">' +
+                '<span class="cd-disc-art">' +
+                  '<img src="' + imgSrc + '" alt="' + titleText + '" class="w-full h-full object-cover" />' +
+                  '<span class="cd-center-donut"></span>' +
+                '</span>' +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="shop-name-cute font-bold text-2xl mb-1">' + titleText + '</p>' +
+          '<p class="text-xs sm:text-sm mb-4" style="color: var(--color-text-muted);">' + msgText + '</p>' +
+          '<div class="w-44 h-1.5 rounded-full overflow-hidden bg-white/90 border" style="border-color: var(--color-purple-border);">' +
+            '<div class="h-full rounded-full loading-bar-run" style="background: linear-gradient(90deg, var(--color-purple), var(--color-pink));"></div>' +
+          '</div>';
+        return;
+      }
+
+      if (style === 'sparkle-card') {
+        inner.innerHTML =
+          '<div class="pastel-card w-full rounded-[32px] px-6 py-7 flex flex-col items-center relative overflow-hidden">' +
+            '<span class="loading-sparkle-twinkle absolute top-4 left-6 text-base" style="color: var(--color-pink);">✦</span>' +
+            '<span class="loading-sparkle-twinkle absolute top-7 right-7 text-sm" style="color: var(--color-purple); animation-delay: 0.45s;">✧</span>' +
+            '<span class="loading-sparkle-twinkle absolute bottom-6 left-8 text-xs" style="color: var(--color-purple); animation-delay: 0.8s;">⋆</span>' +
+            '<div class="w-24 h-24 rounded-full p-1.5 mb-3.5 shadow-sm animate-gentle-float flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-pink-soft-ring), #ffffff, var(--color-purple-soft-ring));">' +
+              '<div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center p-1">' +
+                '<img src="' + imgSrc + '" alt="' + titleText + '" class="w-full h-full object-contain rounded-full" />' +
+              '</div>' +
+            '</div>' +
+            '<p class="shop-name-cute font-bold text-2xl mb-1">' + titleText + ' ✦</p>' +
+            '<p class="text-xs sm:text-sm mb-4" style="color: var(--color-text-muted);">' + msgText + '</p>' +
+            '<div class="w-44 h-2 rounded-full overflow-hidden p-0.5 bg-white border" style="border-color: var(--color-pink-border);">' +
+              '<div class="h-full rounded-full loading-bar-run" style="background: linear-gradient(90deg, var(--color-pink), var(--color-purple));"></div>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      if (style === 'heart-pulse') {
+        inner.innerHTML =
+          '<div class="relative w-28 h-28 mb-4 flex items-center justify-center">' +
+            '<span class="loading-heart-ring absolute inset-1 rounded-full border-2" style="border-color: var(--color-pink-soft-ring); background: var(--color-pink-soft);"></span>' +
+            '<span class="loading-heart-ring absolute inset-1 rounded-full border-2" style="border-color: var(--color-purple-soft-ring); animation-delay: 0.65s;"></span>' +
+            '<div class="relative z-10 w-24 h-24 rounded-full p-1.5 shadow-md flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-pink-soft-ring), #ffffff, var(--color-purple-soft-ring));">' +
+              '<div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center p-1">' +
+                '<img src="' + imgSrc + '" alt="' + titleText + '" class="w-full h-full object-contain rounded-full" />' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<p class="shop-name-cute font-bold text-2xl mb-1">' + titleText + '</p>' +
+          '<p class="text-xs sm:text-sm mb-4" style="color: var(--color-text-muted);">' + msgText + '</p>' +
+          '<div class="inline-flex items-center gap-2 text-base select-none">' +
+            '<span class="loading-dot-jump" style="color: var(--color-pink);">♡</span>' +
+            '<span class="loading-dot-jump" style="color: var(--color-purple);">💖</span>' +
+            '<span class="loading-dot-jump" style="color: var(--color-pink);">♡</span>' +
+          '</div>';
+        return;
+      }
+
+      // รูปแบบเริ่มต้น: แถบโหลดพาสเทล (pastel-bar)
+      inner.innerHTML =
+        '<div class="w-24 h-24 rounded-full p-1.5 mb-4 shadow-md animate-gentle-float flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-pink-soft-ring), #ffffff, var(--color-purple-soft-ring));">' +
+          '<div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center p-1">' +
+            '<img src="' + imgSrc + '" alt="' + titleText + '" class="w-full h-full object-contain rounded-full" />' +
+          '</div>' +
+        '</div>' +
+        '<p class="font-display font-bold text-xl mb-1" style="color: var(--color-text);">' + titleText + '</p>' +
+        '<p class="text-xs sm:text-sm mb-4" style="color: var(--color-text-muted);">' + msgText + '</p>' +
+        '<div class="w-48 h-2 rounded-full overflow-hidden p-0.5 bg-white/90 border" style="border-color: var(--color-purple-border);">' +
+          '<div class="h-full rounded-full loading-bar-run" style="background: linear-gradient(90deg, var(--color-pink), var(--color-purple));"></div>' +
+        '</div>';
+    }
+
+    function showLoadingOverlay(durationMs) {
+      const overlay = document.getElementById('loadingOverlay');
+      if (!overlay) return;
+
+      renderLoadingOverlayContent();
+      overlay.classList.remove('loading-hidden');
+
+      if (loadingHideTimer) clearTimeout(loadingHideTimer);
+      loadingHideTimer = setTimeout(function () {
+        hideLoadingOverlay();
+      }, durationMs || 1450);
+    }
+
+    function hideLoadingOverlay() {
+      const overlay = document.getElementById('loadingOverlay');
+      if (overlay) overlay.classList.add('loading-hidden');
+      if (loadingHideTimer) {
+        clearTimeout(loadingHideTimer);
+        loadingHideTimer = null;
+      }
+    }
+    window.hideLoadingOverlay = hideLoadingOverlay;
+
+    function updateLoadingSettings() {
+      appState.loadingScreen.enabled = document.getElementById('adminLoadingEnabled').checked;
+      appState.loadingScreen.style = document.getElementById('adminLoadingStyle').value;
+      appState.loadingScreen.imageSource = document.getElementById('adminLoadingImageSource').value;
+      appState.loadingScreen.title = document.getElementById('adminLoadingTitle').value.trim();
+      appState.loadingScreen.message = document.getElementById('adminLoadingMessage').value.trim();
+      saveState();
+    }
+
+    function previewLoadingScreen() {
+      closeModal('adminModal');
+      showLoadingOverlay(1800);
+    }
+
+    /* ---------------------------------------------------------------------
+       เอฟเฟคตกแต่งหน้าเว็บ (Ambient Effects) & การแตะหน้าจอฟุ้งๆ (Tap Burst)
+       --------------------------------------------------------------------- */
+    function updateEffectsSettings() {
+      appState.effects.ambientStyle = document.getElementById('adminAmbientStyle').value;
+      appState.effects.ambientDensity = document.getElementById('adminAmbientDensity').value;
+      appState.effects.tapStyle = document.getElementById('adminTapStyle').value;
+      appState.effects.ipadPhoneFrame = document.getElementById('adminIpadFrameEnabled').checked;
+      saveState();
+      renderApp();
+    }
+
+    function renderAmbientEffects() {
+      const layer = document.getElementById('ambientEffectsLayer');
+      if (!layer) return;
+
+      const style = (appState.effects && appState.effects.ambientStyle) || 'sparkles';
+      if (style === 'none') {
+        layer.innerHTML = '';
+        return;
+      }
+
+      const densityMap = { light: 9, medium: 16, high: 24 };
+      const count = densityMap[appState.effects.ambientDensity] || 10;
+      const customPng = appState.effects.ambientPngUrl || appState.ratingIconUrl || DEFAULT_RATING_ICON_URL;
+      const symbolsByStyle = {
+        sparkles: ['✦', '✧', '⋆', '˚'],
+        petals: ['🌸', '✿', '❀'],
+        hearts: ['♡', '♥', '💖'],
+        bubbles: ['○', '◌', '◦']
+      };
+
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const leftPct = ((i * 37 + 11) % 94) + 3;
+        const duration = (8 + (i % 6) * 2.1).toFixed(1);
+        const delay = (-1 * (i * 1.35)).toFixed(1);
+        const driftX = (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 12);
+        const rot = (i % 2 === 0 ? 1 : -1) * (140 + (i % 5) * 45);
+        const color = i % 2 === 0 ? 'var(--color-pink)' : 'var(--color-purple)';
+
+        // เมื่อเลือกใช้รูป PNG จากคลัง ให้ผสมประกายวิ้งค์พาสเทลเดิมลงไปด้วยนิดหน่อยให้ดูละมุนฟุ้งๆ
+        const mixSparkleWithPng = style === 'png' && (i % 3 === 1);
+
+        if (style === 'png' && customPng && !mixSparkleWithPng) {
+          const pxSize = 18 + (i % 3) * 6;
+          html +=
+            '<img src="' + escapeAttr(customPng) + '" alt="" class="ambient-particle object-contain" ' +
+            'style="left:' + leftPct + '%; width:' + pxSize + 'px; height:' + pxSize + 'px; ' +
+            'animation-duration:' + duration + 's; animation-delay:' + delay + 's; ' +
+            '--drift-x:' + driftX + 'px; --drift-rot:' + rot + 'deg; ' +
+            'filter: drop-shadow(0 0 6px rgba(242,140,184,0.42));" />';
+        } else {
+          const pool = mixSparkleWithPng ? symbolsByStyle.sparkles : (symbolsByStyle[style] || symbolsByStyle.sparkles);
+          const glyph = pool[i % pool.length];
+          const fontSize = style === 'bubbles' ? (16 + (i % 3) * 7) : (13 + (i % 3) * 5);
+          html +=
+            '<span class="ambient-particle" ' +
+            'style="left:' + leftPct + '%; font-size:' + fontSize + 'px; color:' + color + '; ' +
+            'animation-duration:' + duration + 's; animation-delay:' + delay + 's; ' +
+            '--drift-x:' + driftX + 'px; --drift-rot:' + rot + 'deg; ' +
+            'text-shadow: 0 0 8px rgba(242,140,184,0.35);">' + glyph + '</span>';
+        }
+      }
+      layer.innerHTML = html;
+    }
+
+    function spawnTapBurst(clientX, clientY) {
+      const style = (appState.effects && appState.effects.tapStyle) || 'dreamy';
+      if (style === 'none') return;
+      const layer = document.getElementById('tapEffectsLayer');
+      if (!layer) return;
+
+      const ring = document.createElement('span');
+      ring.className = 'tap-glow-ring';
+      ring.style.left = clientX + 'px';
+      ring.style.top = clientY + 'px';
+      layer.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 680);
+
+      const poolByStyle = {
+        dreamy: ['✦', '✧', '⋆', '·'],
+        hearts: ['♡', '♥', '💖', '✦'],
+        notes: ['♪', '♫', '✦', '✧']
+      };
+      const customPng = appState.effects.tapPngUrl || appState.ratingIconUrl || DEFAULT_RATING_ICON_URL;
+      const particleCount = style === 'png' ? 8 : 6;
+
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (Math.PI * 2 * i) / particleCount + (Math.random() * 0.5 - 0.25);
+        const dist = 24 + Math.random() * 34;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 10;
+        const tr = (Math.random() * 50 - 25).toFixed(0);
+
+        // เมื่อเลือกใช้รูป PNG จากคลัง ให้สลับผสมประกายฟุ้งพาสเทลเดิมร่วมกับรูป PNG
+        const usePngNode = style === 'png' && customPng && (i % 2 === 0);
+
+        let node;
+        if (usePngNode) {
+          node = document.createElement('img');
+          node.src = customPng;
+          node.alt = '';
+          node.style.width = (16 + Math.floor(Math.random() * 7)) + 'px';
+          node.style.height = node.style.width;
+          node.style.objectFit = 'contain';
+          node.style.filter = 'drop-shadow(0 0 6px rgba(242, 140, 184, 0.5))';
+        } else {
+          const pool = style === 'png' ? poolByStyle.dreamy : (poolByStyle[style] || poolByStyle.dreamy);
+          node = document.createElement('span');
+          node.textContent = pool[i % pool.length];
+          node.style.fontSize = (12 + Math.floor(Math.random() * 7)) + 'px';
+          node.style.color = i % 2 === 0 ? 'var(--color-pink)' : 'var(--color-purple)';
+          node.style.textShadow = '0 0 8px rgba(242, 140, 184, 0.55)';
+        }
+
+        node.className = 'tap-burst-item';
+        node.style.left = clientX + 'px';
+        node.style.top = clientY + 'px';
+        node.style.setProperty('--tx', tx.toFixed(1) + 'px');
+        node.style.setProperty('--ty', ty.toFixed(1) + 'px');
+        node.style.setProperty('--tr', tr + 'deg');
+
+        layer.appendChild(node);
+        setTimeout((function (el) {
+          return function () { el.remove(); };
+        })(node), 860);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       ชุดโทนสีพาสเทลสำเร็จรูป และการปรับแต่งสีเองแบบละเอียด
+       --------------------------------------------------------------------- */
+    function renderThemePresets() {
+      const grid = document.getElementById('themePresetsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = THEME_PRESETS.map(function (preset, index) {
+        const isSelected =
+          appState.theme &&
+          appState.theme.pink === preset.pink &&
+          appState.theme.purple === preset.purple;
+
+        return (
+          '<button type="button" onclick="applyThemePreset(' + index + ')" ' +
+            'class="p-2.5 rounded-2xl bg-white border text-left transition hover:scale-[1.02] active:scale-95 cursor-pointer ' +
+            (isSelected ? 'ring-2 ring-pink-300 shadow-sm' : '') + '" ' +
+            'style="border-color: ' + (isSelected ? preset.pink : 'var(--color-purple-border)') + ';">' +
+            '<div class="flex items-center gap-1.5 mb-1.5">' +
+              '<span class="w-4 h-4 rounded-full border border-white shadow-sm" style="background:' + preset.pink + ';"></span>' +
+              '<span class="w-4 h-4 rounded-full border border-white shadow-sm" style="background:' + preset.purple + ';"></span>' +
+              '<span class="w-4 h-4 rounded-full border border-gray-200" style="background:' + preset.bgBottom + ';"></span>' +
+            '</div>' +
+            '<p class="text-[11px] font-display font-semibold truncate" style="color: var(--color-text);">' + escapeHTML(preset.name) + '</p>' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function applyThemePreset(index) {
+      const preset = THEME_PRESETS[index];
+      if (!preset) return;
+      appState.theme = {
+        pink: preset.pink,
+        purple: preset.purple,
+        text: preset.text,
+        bgTop: preset.bgTop,
+        bgBottom: preset.bgBottom
+      };
+      saveState();
+      syncAdminInputs();
+      renderApp();
+      renderThemePresets();
+      showToast('เปลี่ยนโทนสีเป็น "' + preset.name + '" แล้ว');
+    }
+
+    function updateCustomThemeColor() {
+      appState.theme.pink = document.getElementById('colorPickerPink').value;
+      appState.theme.purple = document.getElementById('colorPickerPurple').value;
+      appState.theme.text = document.getElementById('colorPickerText').value;
+      appState.theme.bgTop = document.getElementById('colorPickerBgTop').value;
+      appState.theme.bgBottom = document.getElementById('colorPickerBgBottom').value;
+      saveState();
+      renderApp();
+      renderThemePresets();
+    }
+
+    /* ---------------------------------------------------------------------
+       ระบบเพลงพื้นหลังพาสเทล (Web Audio API + ไฟล์เพลงอัปโหลด + แตะเล่นอัตโนมัติ)
+       --------------------------------------------------------------------- */
+    const PASTEL_MELODIES = {
+      musicbox: {
+        tempoMs: 420,
+        wave: 'sine',
+        notes: [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0]
+      },
+      lullaby: {
+        tempoMs: 560,
+        wave: 'triangle',
+        notes: [440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 440.0, 0, 392.0, 493.88, 587.33, 523.25, 493.88, 440.0, 392.0, 0]
+      },
+      cafe: {
+        tempoMs: 360,
+        wave: 'triangle',
+        notes: [587.33, 659.25, 739.99, 880.0, 739.99, 659.25, 587.33, 493.88, 523.25, 659.25, 783.99, 659.25, 587.33, 0, 493.88, 587.33]
+      },
+      starry: {
+        tempoMs: 450,
+        wave: 'sine',
+        notes: [659.25, 783.99, 987.77, 1046.5, 987.77, 783.99, 880.0, 783.99, 659.25, 783.99, 880.0, 987.77, 783.99, 659.25, 587.33, 0]
+      }
+    };
+
+    function syncMusicUiState() {
+      const wrap = document.getElementById('vinylPlayerWrap');
+      const playBtn = document.getElementById('vinylPlayBtn');
+      const adminBtn = document.getElementById('adminMusicToggleBtn');
+
+      if (wrap) {
+        wrap.classList.toggle('is-playing', isMusicPlaying);
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', isMusicPlaying ? 'true' : 'false');
+      }
+      if (adminBtn) {
+        adminBtn.textContent = isMusicPlaying ? '⏸ หยุดเพลงชั่วคราว' : '▶ ทดลองเล่นเพลง';
+      }
+    }
+
+    function ensureAudioContext() {
+      try {
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtxClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioCtxClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function playSoftSynthNote(freq, durationSec, waveType) {
+      if (!freq) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const volRatio = Math.max(0.05, Math.min(1, ((appState.music && appState.music.volume) || 45) / 100));
+        const peakGain = 0.14 * volRatio;
+
+        osc.type = waveType || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + durationSec + 0.04);
+      } catch (err) {}
+    }
+
+    function stopMusicEngine() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      if (customAudioEl) {
+        try {
+          customAudioEl.pause();
+        } catch (err) {}
+      }
+      isMusicPlaying = false;
+      syncMusicUiState();
+    }
+
+    function startMusicEngine(silent) {
+      const track = (appState.music && appState.music.track) || 'musicbox';
+      if (track === 'off') {
+        stopMusicEngine();
+        if (!silent) showToast('ตอนนี้อยู่ในโหมดปิดเสียงเพลงค่ะ');
+        return false;
+      }
+
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      if (customAudioEl) {
+        try { customAudioEl.pause(); } catch (err) {}
+      }
+
+      const volRatio = Math.max(0.05, Math.min(1, ((appState.music && appState.music.volume) || 45) / 100));
+
+      if (track === 'custom') {
+        if (!customAudioObjectUrl) {
+          isMusicPlaying = false;
+          syncMusicUiState();
+          if (!silent) showToast('กรุณาอัปโหลดไฟล์เพลงก่อนนะคะ');
+          return false;
+        }
+        try {
+          if (!customAudioEl || customAudioEl.src !== customAudioObjectUrl) {
+            customAudioEl = new Audio(customAudioObjectUrl);
+            customAudioEl.loop = true;
+          }
+          customAudioEl.volume = volRatio;
+          const playPromise = customAudioEl.play();
+          isMusicPlaying = true;
+          syncMusicUiState();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {
+              isMusicPlaying = false;
+              syncMusicUiState();
+            });
+          }
+          return true;
+        } catch (err) {
+          isMusicPlaying = false;
+          syncMusicUiState();
+          return false;
+        }
+      }
+
+      const melody = PASTEL_MELODIES[track] || PASTEL_MELODIES.musicbox;
+      const ctx = ensureAudioContext();
+      if (!ctx) return false;
+
+      synthStep = 0;
+      const noteDuration = (melody.tempoMs / 1000) * 1.45;
+      playSoftSynthNote(melody.notes[synthStep % melody.notes.length], noteDuration, melody.wave);
+      synthStep += 1;
+
+      synthInterval = setInterval(function () {
+        const freq = melody.notes[synthStep % melody.notes.length];
+        playSoftSynthNote(freq, noteDuration, melody.wave);
+        synthStep += 1;
+      }, melody.tempoMs);
+
+      isMusicPlaying = true;
+      syncMusicUiState();
+      return true;
+    }
+
+    function toggleMusicPlayback() {
+      if (isMusicPlaying) {
+        userManuallyPausedMusic = true;
+        stopMusicEngine();
+        showToast('หยุดเพลงชั่วคราวแล้ว');
+      } else {
+        userManuallyPausedMusic = false;
+        const started = startMusicEngine(false);
+        if (started) showToast('กำลังเล่นเพลงพื้นหลัง ♪');
+      }
+    }
+
+    function autoStartMusicOnTap(event) {
+      if (isMusicPlaying || userManuallyPausedMusic) return;
+      const track = (appState.music && appState.music.track) || 'musicbox';
+      if (track === 'off') return;
+      if (track === 'custom' && !customAudioObjectUrl) return;
+
+      // หลีกเลี่ยงการซ้ำซ้อนเมื่อผู้ใช้ตั้งใจกดที่ปุ่มแผ่นเสียงหรือปุ่มเล่นเพลงโดยตรง
+      if (event && event.target && typeof event.target.closest === 'function') {
+        if (event.target.closest('#vinylPlayBtn') || event.target.closest('#adminMusicToggleBtn')) {
+          return;
+        }
+      }
+
+      startMusicEngine(true);
+    }
+
+    function updateMusicSettings() {
+      const trackVal = document.getElementById('adminMusicTrackSelect').value;
+      const volVal = Number(document.getElementById('adminMusicVolume').value) || 45;
+
+      appState.music.track = trackVal;
+      appState.music.volume = volVal;
+      const volLabel = document.getElementById('adminMusicVolumeLabel');
+      if (volLabel) volLabel.textContent = volVal + '%';
+
+      saveState();
+
+      if (customAudioEl) {
+        customAudioEl.volume = Math.max(0.05, Math.min(1, volVal / 100));
+      }
+
+      if (trackVal === 'off') {
+        stopMusicEngine();
+      } else if (isMusicPlaying) {
+        startMusicEngine(true);
+      }
+    }
+
+    function handleCustomAudioUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (customAudioObjectUrl) {
+        try { URL.revokeObjectURL(customAudioObjectUrl); } catch (err) {}
+      }
+      customAudioObjectUrl = URL.createObjectURL(file);
+      customAudioFileName = file.name || 'ไฟล์เพลงที่เลือก';
+      appState.music.track = 'custom';
+      saveState();
+
+      const trackSelect = document.getElementById('adminMusicTrackSelect');
+      const nameLabel = document.getElementById('adminCustomAudioName');
+      if (trackSelect) trackSelect.value = 'custom';
+      if (nameLabel) nameLabel.textContent = 'ไฟล์ที่เลือก: ' + customAudioFileName;
+
+      userManuallyPausedMusic = false;
+      startMusicEngine(false);
+      showToast('พร้อมเล่นไฟล์เพลง "' + customAudioFileName + '" แล้ว ♪');
+      event.target.value = '';
+    }
+
+    function updatePhoneClock() {
+      const clockEl = document.getElementById('phoneClockDisplay');
+      if (!clockEl) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      clockEl.textContent = hh + ':' + mm;
+    }
+
+    /* ---------------------------------------------------------------------
+       เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+       --------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', function () {
+      renderApp();
+      updatePhoneClock();
+      setInterval(updatePhoneClock, 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updatePhoneClock();
+      });
+
+      if (appState.loadingScreen && appState.loadingScreen.enabled !== false) {
+        showLoadingOverlay(1400);
+      } else {
+        hideLoadingOverlay();
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          spawnTapBurst(e.clientX, e.clientY);
+        }
+        autoStartMusicOnTap(e);
+      });
+    });
+  </script>
+</body>
+</html>
