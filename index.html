@@ -2878,6 +2878,68 @@
     /* ---------------------------------------------------------------------
        แผงจัดการหลังบ้าน (Admin Demo)
        --------------------------------------------------------------------- */
+    function syncAdminInputs() {
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val != null ? String(val) : '';
+      };
+      const setChecked = function (id, checked) {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(checked);
+      };
+      const toDisplayUrl = function (url) {
+        const str = String(url || '');
+        return str.indexOf('data:') === 0 ? '' : str;
+      };
+
+      // แท็บชื่อร้าน, ข้อความมาสคอต, ช่องทางติดต่อ และลิงก์รูป PNG
+      setVal('adminShopName', appState.shopName || '');
+      setVal('adminShopSlogan', appState.slogan || '');
+      setVal('adminMascotInviteText', appState.mascotInviteText || 'คลิ๊กที่หนูเพื่อรีวิว');
+      setVal('adminMascotThankText', appState.mascotThankText || 'ขอบคุณสำหรับรีวิวมากๆค้าบ💖');
+      setVal('adminContactSocial', (appState.contacts && appState.contacts.social) || '');
+      setVal('adminContactLine', (appState.contacts && appState.contacts.line) || '');
+      setVal('adminContactIg', (appState.contacts && appState.contacts.ig) || '');
+      setVal('adminLogoUrl', toDisplayUrl(appState.logoUrl));
+      setVal('adminDiscCoverUrl', toDisplayUrl(appState.discCoverUrl));
+      setVal('adminMascotUrl', toDisplayUrl(appState.mascotUrl));
+      setVal('adminRatingIconUrl', toDisplayUrl(appState.ratingIconUrl));
+
+      // แท็บเพลงพื้นหลัง, หน้าดาวน์โหลด และเอฟเฟคตกแต่ง
+      const musicVol = (appState.music && appState.music.volume) || 45;
+      setVal('adminMusicTrackSelect', (appState.music && appState.music.track) || 'musicbox');
+      setVal('adminMusicVolume', musicVol);
+      const volLabel = document.getElementById('adminMusicVolumeLabel');
+      if (volLabel) volLabel.textContent = musicVol + '%';
+      const audioNameLabel = document.getElementById('adminCustomAudioName');
+      if (audioNameLabel) {
+        audioNameLabel.textContent = customAudioFileName
+          ? ('ไฟล์ที่เลือก: ' + customAudioFileName)
+          : 'ยังไม่ได้เลือกไฟล์เพลง (ไฟล์เพลงจากเครื่องเล่นได้ในเซสชันนี้)';
+      }
+
+      setChecked('adminLoadingEnabled', !(appState.loadingScreen && appState.loadingScreen.enabled === false));
+      setVal('adminLoadingStyle', (appState.loadingScreen && appState.loadingScreen.style) || 'pastel-bar');
+      setVal('adminLoadingImageSource', (appState.loadingScreen && appState.loadingScreen.imageSource) || 'logo');
+      setVal('adminLoadingTitle', (appState.loadingScreen && appState.loadingScreen.title) || '');
+      setVal('adminLoadingMessage', (appState.loadingScreen && appState.loadingScreen.message) || '');
+
+      setVal('adminAmbientStyle', (appState.effects && appState.effects.ambientStyle) || 'sparkles');
+      setVal('adminAmbientDensity', (appState.effects && appState.effects.ambientDensity) || 'light');
+      setVal('adminTapStyle', (appState.effects && appState.effects.tapStyle) || 'dreamy');
+      setChecked('adminIpadFrameEnabled', !(appState.effects && appState.effects.ipadPhoneFrame === false));
+
+      // แท็บโทนสีเว็บไซต์
+      setVal('colorPickerPink', (appState.theme && appState.theme.pink) || '#f28cb8');
+      setVal('colorPickerPurple', (appState.theme && appState.theme.purple) || '#b596f0');
+      setVal('colorPickerText', (appState.theme && appState.theme.text) || '#4a3958');
+      setVal('colorPickerBgTop', (appState.theme && appState.theme.bgTop) || '#fffafd');
+      setVal('colorPickerBgBottom', (appState.theme && appState.theme.bgBottom) || '#f6f0ff');
+
+      syncMusicUiState();
+      updateAdminPendingBadge();
+    }
+
     function openAdminModal() {
       syncAdminInputs();
       switchAdminTab(currentAdminTab || 'reviews');
